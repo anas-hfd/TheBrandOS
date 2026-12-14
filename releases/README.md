@@ -1,26 +1,22 @@
 # Release artifacts
 
-`manifest.json` describes the public Alpha release. Binary artifacts are **not**
-committed to git; this folder is mounted or copied into the deployment at
-release time.
+`manifest.json` describes the public Pre-Alpha Prototype release. Binary artifacts are **not**
+committed to Git; they are either placed locally in this folder for Node deployments, uploaded to
+Cloudflare R2 (`RELEASES_BUCKET`), or hosted on GitHub Releases (`BRANDOS_RELEASES_BASE_URL`).
 
-## Publish an artifact
+## Publishing a build
 
-1. Build and verify the Windows Alpha locally.
-2. Register each file with the helper (it copies the file, computes SHA-256 and
-   byte size, and writes the manifest):
+1. Build and verify the Windows Pre-Alpha Prototype locally.
+2. Register each artifact with `npm run release:add` (it copies the file here,
+   computes its byte size and SHA-256 hash, and updates `manifest.json`):
 
 ```powershell
-npm run release:add -- windows-installer "C:\builds\BrandOS_0.1.0-alpha_x64-setup.exe"
-npm run release:add -- windows-portable "C:\builds\BrandOS_0.1.0-alpha-portable.zip"
+npm run release:add -- windows-installer "C:\builds\BrandOS_0.1.0-pre-alpha_x64-setup.exe"
+npm run release:add -- windows-portable "C:\builds\BrandOS_0.1.0-pre-alpha_x64-portable.zip"
 npm run release:add -- sample-project "C:\builds\BrandOS_Sample.brandos"
 ```
 
-3. Optionally set the release date and signing state in `manifest.json`
-   (`releasedAt` as ISO 8601, `signed: true` when Authenticode-signed).
-4. Deploy `releases/` with the manifest and files. `/download` and
-   `/api/releases/latest` detect files automatically; no code change is needed.
-
-Artifact ids are fixed in the manifest and validated by `src/lib/release.ts`.
-Download URLs are allowlisted: `/api/download/<artifact-id>` only ever serves the
-file mapped to that id inside this directory.
+3. For Cloudflare Workers, either upload the files to the `brandos-releases` R2 bucket or attach
+   them to a GitHub Release and set `BRANDOS_RELEASES_BASE_URL` plus the artifact `sizeBytes` and
+   `sha256` fields in `manifest.json`.
+4. Confirm `/download` and `/api/releases/latest` show the updated version, byte size, and SHA-256.

@@ -17,9 +17,9 @@ import { getPublicRelease, type PublicArtifact } from "@/lib/release";
 import { formatBytes, formatDate, formatVersionLabel } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Download the Windows Alpha",
+  title: "Download the Windows Pre-Alpha Prototype",
   description:
-    "Download BrandOS Desktop Alpha for Windows 10/11 — installer, portable archive, the Vela sample .brandos project and SHA-256 verification.",
+    "Download BrandOS Desktop Pre-Alpha Prototype for Windows 10/11 — installer, portable archive, the Vela sample .brandos project and SHA-256 verification.",
   alternates: { canonical: "/download" },
 };
 
@@ -35,7 +35,7 @@ export default async function DownloadPage() {
     release.artifacts.find((artifact) => artifact.id === release.recommendedArtifactId) ?? null;
   const releasedLabel = formatDate(release.releasedAt);
   const primaryCommandFile =
-    recommended?.filename ?? "BrandOS_0.1.0-alpha_x64-setup.exe";
+    recommended?.filename ?? "BrandOS_0.1.0-pre-alpha_x64-setup.exe";
   const hashCommand = `Get-FileHash .\\${primaryCommandFile} -Algorithm SHA256 | Format-List`;
 
   return (
@@ -45,15 +45,15 @@ export default async function DownloadPage() {
           <div className="page-hero-copy">
             <p className="hero-pill">
               <span className="dot dot--emerald" aria-hidden />
-              Distribution · Windows {release.channel} {formatVersionLabel(release.version)}
+              Distribution · Windows {release.channel} · {formatVersionLabel(release.version)}
             </p>
             <h1>
               Take the real desktop build <span className="title-em">for a spin.</span>
             </h1>
             <p className="page-lead">
               BrandOS Desktop is a local-first Windows application built with Rust, Tauri and
-              React. Download the Alpha, open the Vela sample project, and verify every workflow
-              this site claims.
+              React. Download the Pre-Alpha Prototype, open the Vela sample project, and verify
+              every workflow this site claims.
             </p>
             <div className="page-hero-meta mono">
               <span>Windows 10 / 11 · 64-bit</span>
@@ -66,8 +66,9 @@ export default async function DownloadPage() {
             <span className="mono page-hero-card-kicker">No account. No gate.</span>
             <h2>Direct distribution, verified in the open.</h2>
             <p>
-              The Alpha is downloadable without a login. Each available file is served from an
-              allowlisted artifact route with its computed SHA-256 shown before you download.
+              The Pre-Alpha Prototype is downloadable without a login. Each available file is served
+              from an allowlisted artifact route with its computed SHA-256 shown before you
+              download.
             </p>
             <Link href="/demo" className="text-link">
               No Windows machine? Open the live handover demo
@@ -132,7 +133,7 @@ export default async function DownloadPage() {
                     {release.channel} {formatVersionLabel(release.version)}
                   </span>
                 </div>
-                <h2>The Windows Alpha package is being staged for this server.</h2>
+                <h2>The Windows Pre-Alpha package is being staged for this server.</h2>
                 <p className="release-card-copy">
                   The public product site and the live handover portal are online now. The
                   installer, portable archive and sample project are in final packaging; the
@@ -172,7 +173,7 @@ export default async function DownloadPage() {
               <div className="download-card-head">
                 <div>
                   <span className="eyebrow">Package contents</span>
-                  <h2>Every artifact in the Alpha release.</h2>
+                  <h2>Every artifact in the Pre-Alpha release.</h2>
                 </div>
                 <span className="mono">v{release.version}</span>
               </div>
@@ -254,14 +255,15 @@ export default async function DownloadPage() {
                 ) : (
                   <p className="download-note download-note--warn">
                     <Info size={16} aria-hidden />
-                    The Alpha installer may be unsigned. If Windows SmartScreen shows a publisher
-                    warning, confirm the SHA-256 first, then choose <strong>More info → Run anyway</strong>.
+                    The Pre-Alpha installer may be unsigned. If Windows SmartScreen shows a
+                    publisher warning, confirm the SHA-256 first, then choose{" "}
+                    <strong>More info → Run anyway</strong>.
                   </p>
                 )}
                 <p className="download-note">
                   <Info size={16} aria-hidden />
                   Only download BrandOS from <code>theBrandOS.tech/download</code>. We never ask
-                  for a wallet, payment or account to install the Alpha.
+                  for a wallet, payment or account to install the Pre-Alpha Prototype.
                 </p>
               </article>
 
@@ -303,7 +305,7 @@ export default async function DownloadPage() {
                 <div className="download-card-head">
                   <div>
                     <span className="eyebrow">Release notes</span>
-                    <h2>What this Alpha includes.</h2>
+                    <h2>What this Pre-Alpha includes.</h2>
                   </div>
                   <span className="mono">v{release.version}</span>
                 </div>
@@ -321,7 +323,7 @@ export default async function DownloadPage() {
                 <div className="download-card-head">
                   <div>
                     <span className="eyebrow">Known limitations</span>
-                    <h2>What this Alpha is not.</h2>
+                    <h2>What this Pre-Alpha is not.</h2>
                   </div>
                 </div>
                 <ul className="release-notes release-notes--limits">
@@ -364,7 +366,7 @@ export default async function DownloadPage() {
                 </div>
                 <div>
                   <dt className="mono">Signing</dt>
-                  <dd>{release.signed ? "Code-signed" : "Unsigned Alpha"}</dd>
+                  <dd>{release.signed ? "Code-signed" : "Unsigned Pre-Alpha"}</dd>
                 </div>
                 <div>
                   <dt className="mono">Integrity</dt>

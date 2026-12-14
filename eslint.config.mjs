@@ -5,12 +5,16 @@ const eslintConfig = [
   {
     ignores: [
       ".next/**",
+      ".open-next/**",
+      ".wrangler/**",
       "node_modules/**",
       "data/**",
       "releases/**",
       "public/**",
       "scripts/**",
       "next-env.d.ts",
+      "cloudflare-env.d.ts",
+      "worker-configuration.d.ts",
     ],
   },
   ...nextVitals,

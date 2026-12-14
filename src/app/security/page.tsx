@@ -7,7 +7,7 @@ import { LegalPage } from "@/components/ui/LegalPage";
 export const metadata: Metadata = {
   title: "Security",
   description:
-    "Security posture of theBrandOS.tech and the BrandOS Alpha: nonce-based CSP, origin checks, rate limiting, hashed identifiers, artifact allowlisting and responsible disclosure.",
+    "Security posture of theBrandOS.tech and the BrandOS Pre-Alpha Prototype: nonce-based CSP, origin checks, rate limiting, hashed identifiers, artifact allowlisting and responsible disclosure.",
   alternates: { canonical: "/security" },
 };
 
@@ -137,16 +137,16 @@ export default function SecurityPage() {
                 only use <code>theBrandOS.tech/download</code>.
               </p>
               <p>
-                If Windows SmartScreen warns about an unsigned Alpha installer, verify the SHA-256
-                first and make your own decision about running it. Code signing status is stated
-                plainly on the download page and in the release manifest.
+                If Windows SmartScreen warns about an unsigned Pre-Alpha installer, verify the
+                SHA-256 first and make your own decision about running it. Code signing status is
+                stated plainly on the download page and in the release manifest.
               </p>
             </>
           ),
         },
         {
-          id: "alpha-posture",
-          title: "BrandOS Desktop Alpha posture",
+          id: "pre-alpha-posture",
+          title: "BrandOS Desktop Pre-Alpha posture",
           body: (
             <>
               <p>
@@ -156,9 +156,9 @@ export default function SecurityPage() {
                 projects canonical entities rather than arbitrary filesystem paths.
               </p>
               <p>
-                This is an early Alpha. Security hardening is an ongoing engineering track, not a
-                claim of certification. We describe what is implemented and label what is still
-                planned.
+                BrandOS is currently in active early development (pre-Alpha). Security hardening is
+                an ongoing engineering track, not a claim of certification. We describe what is
+                implemented and label what is still planned.
               </p>
             </>
           ),

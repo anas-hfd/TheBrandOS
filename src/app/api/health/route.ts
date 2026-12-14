@@ -2,19 +2,12 @@ import { checkDatabase } from "@/lib/db";
 import { getReleaseMeta } from "@/lib/release";
 import { jsonNoStore } from "@/lib/security";
 
-export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  let databaseOk = false;
-  try {
-    databaseOk = checkDatabase();
-  } catch {
-    databaseOk = false;
-  }
-
-  const release = getReleaseMeta();
-  const healthy = databaseOk && release.manifestValid;
+  const dbStatus = await checkDatabase();
+  const release = await getReleaseMeta();
+  const healthy = dbStatus !== "error" && release.manifestValid;
 
   return jsonNoStore(
     {
@@ -27,7 +20,7 @@ export async function GET() {
         downloadAvailable: release.available,
       },
       checks: {
-        database: databaseOk ? "ok" : "error",
+        database: dbStatus,
         releaseManifest: release.manifestValid ? "ok" : "error",
       },
       timestamp: new Date().toISOString(),

@@ -189,10 +189,10 @@ export function DemoAssets({ graph }: { graph: DemoGraphPayload }) {
         </div>
         <p className="asset-download-note">
           Generated live by the site API and served as attachments. Motion, sound and packaging
-          are interactive previews in this browser demo; the desktop Alpha packages the full
-          project files from BrandOS.{" "}
+          are interactive previews in this browser demo; the desktop Pre-Alpha Prototype packages
+          the full project files from BrandOS.{" "}
           <Link href="/download" className="portal-text-btn">
-            Download the Windows Alpha
+            Download the Windows Pre-Alpha
           </Link>
         </p>
       </article>

@@ -8,11 +8,14 @@ export interface StatusRow {
   details: string;
 }
 
+export const statusNote =
+  "BrandOS is currently in active early development (pre-Alpha). No studio or feature set is final—we are actively polishing core engines and expanding every studio toward full production readiness.";
+
 export const statusRows: StatusRow[] = [
   {
     id: "core",
     capability: "Local-First Desktop Core (Rust + Tauri + React)",
-    statusLabel: "Live in Alpha",
+    statusLabel: "PRE-ALPHA PROTOTYPE · ACTIVE DEVELOPMENT",
     tone: "live",
     details:
       "Fast project creation, .brandos persistence, async batched Canvas saves and the security-hardened brandos:// asset protocol.",
@@ -20,7 +23,7 @@ export const statusRows: StatusRow[] = [
   {
     id: "canvas-motion",
     capability: "Canvas → Motion Separate-Layers Pipeline",
-    statusLabel: "Live in Alpha",
+    statusLabel: "PRE-ALPHA PROTOTYPE · ACTIVE DEVELOPMENT",
     tone: "live",
     details:
       "Vector authoring, the 5-region Motion IDE, Whole Artboard and Separate Layers import, 2D/2.5D/3D layer spaces, and persistent reload.",
@@ -28,18 +31,18 @@ export const statusRows: StatusRow[] = [
   {
     id: "sound",
     capability: "Sound Studio & Live Motion Video Preview",
-    statusLabel: "Live in Alpha",
+    statusLabel: "PRE-ALPHA PROTOTYPE · ACTIVE DEVELOPMENT",
     tone: "live",
     details:
       "Auto-initialized audio workspace with synchronized Motion video playback and a multitrack timeline foundation.",
   },
   {
     id: "packaging",
-    capability: "Packaging, Branded Folders & Client Delivery Portal",
-    statusLabel: "Live in Alpha",
+    capability: "Packaging, Native Branded Folders & Batch Export Pipeline",
+    statusLabel: "PRE-ALPHA PROTOTYPE · ACTIVE DEVELOPMENT",
     tone: "live",
     details:
-      "Parametric dielines and 3D visualization, the 4-size OS folder icon studio, and structured HTML Client Delivery Portal export.",
+      "Parametric dielines and 3D visualization, native branded OS folder architecture (512–32 px), batch multi-format/multi-dimension export, and HTML Client Delivery Portal output.",
   },
   {
     id: "fidelity",
@@ -51,17 +54,17 @@ export const statusRows: StatusRow[] = [
   },
   {
     id: "ai",
-    capability: "Brand Universe AI, Studio AI Agents & Voice-to-Web Continuity",
+    capability: "Model-Agnostic BYO-AI, AI-to-Vector Cycle & Voice-to-Web Continuity",
     statusLabel: "Next Milestone",
     tone: "next",
     details:
-      "Universe-level AI orchestration, per-studio specialist AI integrations, and deploying Sound Studio voices directly into Web Studio AI Voice Agents.",
+      "Connect any AI provider (Claude, ChatGPT, Google Gemini/Flow/Veo, and specialized image, video, and voice models), vectorize AI logos into editable geometry, generate full websites/webapps/dashboards, and deploy Sound Studio voices into live Web Voice Agents.",
   },
 ];
 
 export const statusFilterLabels: Record<"all" | StatusTone, string> = {
   all: "All capabilities",
-  live: "Live in Alpha",
+  live: "PRE-ALPHA PROTOTYPE · ACTIVE DEVELOPMENT",
   sprint: "In Active Sprint",
   next: "Next Milestone",
 };

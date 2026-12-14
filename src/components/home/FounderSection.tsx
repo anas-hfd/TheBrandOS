@@ -50,14 +50,14 @@ export function FounderSection({ version, channel }: FounderSectionProps) {
                 <span className="eyebrow">Final call</span>
                 <h3>Test the real desktop build today.</h3>
                 <p>
-                  Windows {channel} {formatVersionLabel(version)}. No account, no gate — then
+                  Windows {channel} · {formatVersionLabel(version)}. No account, no gate — then
                   inspect the live handover output in your browser.
                 </p>
               </div>
               <div className="final-cta-actions">
                 <Link href="/download" className="btn btn--primary">
                   <ArrowDownToLine size={16} aria-hidden />
-                  Download Windows Alpha
+                  Download Windows Pre-Alpha
                 </Link>
                 <Link href="/demo" className="btn btn--outline">
                   Open live handover demo
@@ -79,10 +79,11 @@ export function FounderSection({ version, channel }: FounderSectionProps) {
                 Direct from the workbench
               </span>
             </div>
-            <h3 id="updates-title">Follow the build from Alpha to voice.</h3>
+            <h3 id="updates-title">Follow the build from pre-Alpha to voice.</h3>
             <p>
-              Get an email when the next Alpha build lands, when a new product film is published,
-              or when a roadmap milestone moves into the product. No noise, no list sharing.
+              Get an email when the next Pre-Alpha Prototype build lands, when a new product film is
+              published, or when a roadmap milestone moves into the product. No noise, no list
+              sharing.
             </p>
             <SubscribeForm />
             <div className="updates-card-foot">

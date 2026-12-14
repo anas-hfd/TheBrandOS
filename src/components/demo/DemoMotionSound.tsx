@@ -456,8 +456,8 @@ export function DemoMotionSound() {
 
           <p className="sound-footnote">
             Synthesized live in your browser to demonstrate the shared timebase. The desktop
-            Alpha edits recorded audio masters in Sound Studio; this browser preview is not an
-            exported audio file.
+            Pre-Alpha Prototype edits recorded audio masters in Sound Studio; this browser preview
+            is not an exported audio file.
           </p>
         </aside>
       </div>

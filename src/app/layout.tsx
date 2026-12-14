@@ -94,7 +94,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // Reading request headers makes every route dynamically rendered so the
   // per-request CSP nonce generated in proxy.ts is applied to framework scripts.
   await headers();
-  const release = getReleaseMeta();
+  const release = await getReleaseMeta();
 
   return (
     <html

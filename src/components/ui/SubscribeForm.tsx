@@ -82,8 +82,8 @@ export function SubscribeForm() {
         <div>
           <h3>You&apos;re on the list.</h3>
           <p>
-            We&apos;ll write when the next Alpha build or a new product film ships. No noise,
-            no list sharing, unsubscribe any time.
+            We&apos;ll write when the next Pre-Alpha Prototype build or a new product film ships. No
+            noise, no list sharing, unsubscribe any time.
           </p>
         </div>
       </div>
@@ -173,7 +173,7 @@ export function SubscribeForm() {
         role={status === "error" ? "alert" : undefined}
         aria-live="polite"
       >
-        {message || "Alpha build notes, release news and product films. Nothing else."}
+        {message || "Pre-Alpha build notes, release news and product films. Nothing else."}
       </p>
     </form>
   );

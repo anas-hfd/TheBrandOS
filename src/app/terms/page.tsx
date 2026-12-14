@@ -5,7 +5,7 @@ import { LegalPage } from "@/components/ui/LegalPage";
 export const metadata: Metadata = {
   title: "Terms of Use",
   description:
-    "Terms of use for theBrandOS.tech and the BrandOS Desktop Alpha: pre-release software, acceptable use, roadmap statements, intellectual property and disclaimers.",
+    "Terms of use for theBrandOS.tech and the BrandOS Desktop Pre-Alpha Prototype: pre-release software, acceptable use, roadmap statements, intellectual property and disclaimers.",
   alternates: { canonical: "/terms" },
 };
 
@@ -19,7 +19,7 @@ export default function TermsPage() {
         </>
       }
       updated="December 14, 2026"
-      lead="These terms govern your use of theBrandOS.tech and any BrandOS Alpha build you download from it. By using the site or downloading a build, you agree to them."
+      lead="These terms govern your use of theBrandOS.tech and any BrandOS Pre-Alpha Prototype build you download from it. By using the site or downloading a build, you agree to them."
       sections={[
         {
           id: "acceptance",
@@ -31,22 +31,22 @@ export default function TermsPage() {
                 build-update form, you agree to these Terms of Use and our{" "}
                 <a href="/privacy">Privacy Policy</a>. If you do not agree, do not use the site or
                 the builds. The site is intended for professional audiences; you must be at least
-                18 years old (or the age of majority where you live) to download the Alpha or
-                join the update list.
+                18 years old (or the age of majority where you live) to download the Pre-Alpha
+                Prototype or join the update list.
               </p>
             </>
           ),
         },
         {
-          id: "alpha-software",
-          title: "Alpha software and downloads",
+          id: "pre-alpha-software",
+          title: "Pre-Alpha software and downloads",
           body: (
             <>
               <p>
-                BrandOS Desktop is pre-release Alpha software. It is provided for evaluation and
-                feedback, may contain bugs, may change without notice, and may not be suitable for
-                production or client-critical work. Back up your projects and use your own
-                judgment before relying on any output.
+                BrandOS Desktop is an early pre-Alpha prototype in active development. It is provided
+                for evaluation and feedback, may contain bugs, may change without notice, and may not
+                be suitable for production or client-critical work. Back up your projects and use
+                your own judgment before relying on any output.
               </p>
               <p>
                 Your use of a downloaded build is also subject to any license, notice or
@@ -94,11 +94,12 @@ export default function TermsPage() {
           body: (
             <>
               <p>
-                Sections labelled Roadmap, Next Milestone, In Active Sprint or &quot;not in
-                Alpha&quot; describe planned architecture and are forward-looking statements, not
-                commitments or promises of delivery. Features described as Live in Alpha describe
-                the capabilities of the downloadable Windows Alpha as described on this site. We
-                may change priorities, features and availability at any time.
+                Sections labelled Roadmap, Next Milestone, In Active Sprint or &quot;Not available
+                in the current Pre-Alpha Prototype&quot; describe planned architecture and are
+                forward-looking statements, not commitments or promises of delivery. Features
+                described under PRE-ALPHA PROTOTYPE · ACTIVE DEVELOPMENT describe the current
+                experimental desktop build and are subject to active iteration. We may change
+                priorities, features and availability at any time.
               </p>
             </>
           ),
@@ -134,9 +135,9 @@ export default function TermsPage() {
           body: (
             <>
               <p>
-                To the maximum extent permitted by law, the site and all Alpha builds are provided
-                &quot;as is&quot; and &quot;as available&quot;, without warranties of any kind,
-                express or implied, including merchantability, fitness for a particular purpose,
+                To the maximum extent permitted by law, the site and all Pre-Alpha builds are
+                provided &quot;as is&quot; and &quot;as available&quot;, without warranties of any
+                kind, express or implied, including merchantability, fitness for a particular purpose,
                 title and non-infringement. We do not warrant that the site or builds will be
                 uninterrupted, error-free, secure or accurate.
               </p>
@@ -144,7 +145,7 @@ export default function TermsPage() {
                 To the maximum extent permitted by law, Fullstack Brand LLC and its members,
                 employees and contributors will not be liable for any indirect, incidental,
                 special, consequential or punitive damages, or for lost profits, revenue, data or
-                goodwill, arising out of or relating to your use of the site or Alpha builds. Where
+                goodwill, arising out of or relating to your use of the site or Pre-Alpha builds. Where
                 liability cannot be excluded, our aggregate liability is limited to the greater of
                 the amount you paid us for the relevant build (which is currently zero) or USD 100.
               </p>

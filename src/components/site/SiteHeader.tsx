@@ -39,7 +39,7 @@ export function SiteHeader({ version, channel }: SiteHeaderProps) {
             BrandOS<span className="brand-tld">.tech</span>
           </span>
           <span className="brand-badge mono">
-            {channel.slice(0, 1).toUpperCase() + channel.slice(1)} {formatVersionLabel(version)}
+            PRE-ALPHA PROTOTYPE · ACTIVE DEVELOPMENT
           </span>
         </Link>
 
@@ -63,7 +63,7 @@ export function SiteHeader({ version, channel }: SiteHeaderProps) {
 
         <div className="header-actions">
           <Link href="/download" className="btn btn--primary btn--sm header-cta">
-            Download Alpha
+            Download Pre-Alpha
             <ArrowDownToLine size={15} aria-hidden />
           </Link>
           <button
@@ -89,11 +89,11 @@ export function SiteHeader({ version, channel }: SiteHeaderProps) {
             </Link>
           ))}
           <Link href="/download" className="btn btn--primary mobile-nav-cta" onClick={closeMenu}>
-            Download Alpha
+            Download Pre-Alpha
             <ArrowDownToLine size={16} aria-hidden />
           </Link>
           <p className="mobile-nav-note mono">
-            {channel} {formatVersionLabel(version)} · Windows 10 / 11 · 64-bit
+            {channel} · {formatVersionLabel(version)} · Windows 10 / 11 · 64-bit
           </p>
         </nav>
       </div>

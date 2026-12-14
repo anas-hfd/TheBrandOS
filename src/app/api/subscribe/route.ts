@@ -21,7 +21,7 @@ export async function POST(request: Request) {
 
   try {
     const fingerprint = getClientFingerprint(request);
-    const limit = consumeRateLimit(
+    const limit = await consumeRateLimit(
       `subscribe:${fingerprint}`,
       RATE_LIMIT,
       RATE_WINDOW_MS,
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    addSubscriber(parsed.data.email, parsed.data.role);
+    await addSubscriber(parsed.data.email, parsed.data.role);
   } catch {
     return apiError(
       503,

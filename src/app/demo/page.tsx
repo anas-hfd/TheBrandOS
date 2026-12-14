@@ -27,9 +27,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function DemoPage() {
+export default async function DemoPage() {
   const graph = getDemoGraphPayload();
-  const release = getReleaseMeta();
+  const release = await getReleaseMeta();
 
   return (
     <div className="page demo-page">

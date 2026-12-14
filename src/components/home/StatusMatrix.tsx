@@ -51,8 +51,8 @@ export function StatusMatrix() {
       <div className="status-table-wrap">
         <table className="status-table">
           <caption className="sr-only">
-            BrandOS Alpha build status: what is live today versus what is in progress or on the
-            roadmap.
+            BrandOS Pre-Alpha Prototype build status: what is in active development today versus
+            what is on the roadmap.
           </caption>
           <thead>
             <tr>
@@ -82,8 +82,10 @@ export function StatusMatrix() {
         <p>
           <Info size={15} aria-hidden />
           <span>
-            Status reflects the downloadable Windows Alpha. Items marked In Active Sprint or Next
-            Milestone are not shipping features yet.
+            BrandOS is currently in active early development (pre-Alpha). No studio or feature set
+            is final—we are actively polishing core engines and expanding every studio toward full
+            production readiness. Items marked In Active Sprint or Next Milestone are not shipping
+            features yet.
           </span>
         </p>
         <Link href="/changelog" className="text-link">

@@ -334,17 +334,17 @@ function StudioBlueprint({ studio }: { studio: StudioId }) {
     <svg viewBox="0 0 400 280" className="studio-blueprint-svg" role="img" aria-label="Universal Export and Handover directory schematic">
       <title>Universal Export and Handover directory schematic</title>
       <BlueprintGrid />
-      <text x="26" y="28" className="bp-label">HANDOVER PACKAGE</text>
+      <text x="26" y="28" className="bp-label">BATCH EXPORT → NATIVE FOLDERS</text>
       <rect x="26" y="44" width="150" height="32" rx="7" fill="rgba(124,58,237,0.18)" stroke="rgba(168,85,247,0.6)" />
       <path d="M40 53h12l4 5h8" fill="none" stroke="var(--violet-bright)" strokeWidth="1.5" strokeLinejoin="round" />
-      <text x="72" y="64" className="bp-label bp-label--light">vela-handover/</text>
+      <text x="72" y="64" className="bp-label bp-label--light">vela-os-tree/</text>
       <path d="M42 76 V232 M42 100 H60 M42 128 H60 M42 156 H60 M42 184 H60 M42 212 H60" className="bp-line bp-line--violet" fill="none" />
       {[
-        { y: 100, label: "00_manifest" },
-        { y: 128, label: "01_identity" },
-        { y: 156, label: "02_iconography" },
-        { y: 184, label: "03_motion_sound" },
-        { y: 212, label: "04_web_graph" },
+        { y: 100, label: "01_vectors_img" },
+        { y: 128, label: "02_video_gif_sfx" },
+        { y: 156, label: "03_brand_folders" },
+        { y: 184, label: "04_ops_contracts" },
+        { y: 212, label: "05_finance_docs" },
       ].map((row) => (
         <g key={row.label}>
           <rect x="66" y={row.y - 10} width="116" height="22" rx="5" fill="#121217" stroke="rgba(255,255,255,0.09)" />
@@ -365,7 +365,7 @@ function StudioBlueprint({ studio }: { studio: StudioId }) {
       ))}
       <rect x="232" y="200" width="82" height="18" rx="9" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.5)" />
       <text x="273" y="212" textAnchor="middle" className="bp-label bp-label--emerald">7 / 7 CHECKS</text>
-      <text x="26" y="262" className="bp-label bp-label--violet">STRUCTURED · TRACEABLE · CLIENT-READY</text>
+      <text x="26" y="262" className="bp-label bp-label--violet">MULTI-FORMAT · CUSTOM DIMENSIONS · NATIVE FOLDERS</text>
     </svg>
   );
 }

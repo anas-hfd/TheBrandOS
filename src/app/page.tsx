@@ -21,7 +21,8 @@ import { StudioShowcase } from "@/components/home/StudioShowcase";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { VideoSlot } from "@/components/ui/VideoSlot";
 import { siteConfig } from "@/content/site";
-import { publicAssetExists } from "@/lib/media";
+import { statusNote } from "@/content/status";
+import { resolveMediaSource } from "@/lib/media";
 import { getReleaseMeta } from "@/lib/release";
 import { formatVersionLabel } from "@/lib/utils";
 
@@ -35,16 +36,16 @@ const productChapters = [
   { time: "0:00", label: "Canvas — draw the BrandOS vector mark" },
   { time: "0:15", label: "Motion — import Separate Layers, then play" },
   { time: "0:35", label: "Sound — synchronized Motion preview" },
-  { time: "0:50", label: "Iconography — branded folders at 4 sizes" },
-  { time: "1:05", label: "Web, graph and the exported HTML portal" },
-  { time: "1:20", label: "Closing card — AI Universe and voice roadmap" },
+  { time: "0:50", label: "Iconography — native branded folders & business tree" },
+  { time: "1:05", label: "Web, batch multi-format export & HTML portal" },
+  { time: "1:20", label: "Closing card — BYO-AI Universe & voice continuity" },
 ];
 
 export default async function HomePage() {
-  const release = getReleaseMeta();
+  const release = await getReleaseMeta();
   const nonce = (await headers()).get("x-nonce") ?? undefined;
-  const introFilmAvailable = publicAssetExists("/media/intro-film.mp4");
-  const productDemoAvailable = publicAssetExists("/media/product-demo.mp4");
+  const introFilm = await resolveMediaSource("/media/intro-film.mp4", "INTRO_FILM_URL");
+  const productDemo = await resolveMediaSource("/media/product-demo.mp4", "PRODUCT_DEMO_URL");
 
   const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -65,7 +66,7 @@ export default async function HomePage() {
       "Local-first desktop core built with Rust, Tauri and React",
       "Canvas to Motion separate-layers pipeline",
       "Sound Studio with synchronized Motion preview",
-      "Packaging, branded OS folders and HTML Client Delivery Portal",
+      "Packaging, native branded OS folders, batch multi-format export & HTML Client Delivery Portal",
       "Canonical Brand Universe and dependency graph",
     ],
   };
@@ -114,7 +115,7 @@ export default async function HomePage() {
             <div className="hero-actions">
               <Link href="/download" className="btn btn--primary btn--lg">
                 <ArrowDownToLine size={17} aria-hidden />
-                Download Windows Alpha
+                Download Windows Pre-Alpha
               </Link>
               <Link href="/demo" className="btn btn--outline btn--lg">
                 Open live handover portal
@@ -131,7 +132,7 @@ export default async function HomePage() {
                 <span className="mono">01:00</span>
               </a>
               <span className="hero-footnote mono">
-                Windows 10 / 11 · 64-bit · {release.channel}{" "}
+                Windows 10 / 11 · 64-bit · {release.channel} ·{" "}
                 {formatVersionLabel(release.version)}
               </span>
             </div>
@@ -225,8 +226,8 @@ export default async function HomePage() {
             duration="01:00"
             poster="/media/poster-intro.svg"
             posterAlt="Editorial poster for the BrandOS intro film: typography reads 'A brand is a system' beside an orbital system diagram."
-            src="/media/intro-film.mp4"
-            available={introFilmAvailable}
+            src={introFilm.src}
+            available={introFilm.available}
             unavailableLabel="In final cut"
             pendingTitle="The 60-second intro film is in final cut."
             pendingCopy="It sets up the fragmentation problem and the BrandOS thesis in one minute. While the film is being finished, the live Vela handover is open and fully interactive."
@@ -265,8 +266,9 @@ export default async function HomePage() {
 
           <div className="studios-note">
             <p>
-              <strong>Real product, not a mockup.</strong> The Windows Alpha is the source of
-              truth; the browser handover at <code>/demo</code> is a live sample of its output.
+              <strong>Real product, not a mockup.</strong> The Windows Pre-Alpha Prototype is the
+              source of truth; the browser handover at <code>/demo</code> is a live sample of its
+              output.
             </p>
             <Link href="/demo" className="text-link">
               Open the live handover demo
@@ -291,10 +293,10 @@ export default async function HomePage() {
               </h2>
             </div>
             <p className="copy">
-              A 90-second, unedited 1080p desktop walkthrough of the workflows verified in the
-              downloadable Alpha: Canvas, Motion with Separate Layers, Sound sync, branded
-              folders, Web Studio, the dependency graph and the exported HTML portal. No
-              unfinished archetypes, no fabricated UI.
+              A 90-second, unedited 1080p desktop walkthrough of the workflows running in the
+              Pre-Alpha Prototype: Canvas, Motion with Separate Layers, Sound sync, native branded
+              folders, batch export, Web Studio, the dependency graph and the exported HTML portal.
+              No unfinished archetypes, no fabricated UI.
             </p>
           </div>
 
@@ -305,14 +307,14 @@ export default async function HomePage() {
             duration="01:30"
             poster="/media/poster-demo.svg"
             posterAlt="Editorial poster for the Inside BrandOS desktop walkthrough, listing the Canvas, Motion, Sound, Iconography, Web, Graph and Handover chapters."
-            src="/media/product-demo.mp4"
-            available={productDemoAvailable}
+            src={productDemo.src}
+            available={productDemo.available}
             unavailableLabel="In final capture"
             pendingTitle="The 90-second desktop walkthrough is in final capture."
-            pendingCopy="It records one real project moving through the verified Alpha studios — Canvas, Motion, Sound, branded folders, Web, the graph and the exported portal. For now, the live Vela handover lets you inspect the same output in your browser."
+            pendingCopy="It records one real project moving through the verified Pre-Alpha studios — Canvas, Motion, Sound, native branded folders, batch export, Web, the graph and the exported portal. For now, the live Vela handover lets you inspect the same output in your browser."
             pendingCta={{ label: "Explore the live handover portal", href: "/demo" }}
             chapters={productChapters}
-            caption="Unedited desktop capture · 90 seconds · 1080p MP4. Only workflows verified in the downloadable Windows Alpha appear in this film."
+            caption="Unedited desktop capture · 90 seconds · 1080p MP4. Only workflows verified in the Windows Pre-Alpha Prototype appear in this film."
           />
         </div>
       </section>
@@ -335,11 +337,16 @@ export default async function HomePage() {
               </>
             }
             lead={
-              <p>
-                Technical investors verify. So we separate ruthlessly: what is in the
-                downloadable Windows Alpha, what is in the active sprint, and what belongs to the
-                next milestone. No roadmap item is dressed up as shipped.
-              </p>
+              <>
+                <p>
+                  {statusNote}
+                </p>
+                <p>
+                  Technical investors verify. So we separate ruthlessly: what is running in the
+                  Pre-Alpha Prototype, what is in the active sprint, and what belongs to the next
+                  milestone. No roadmap item is dressed up as shipped.
+                </p>
+              </>
             }
           />
           <StatusMatrix />

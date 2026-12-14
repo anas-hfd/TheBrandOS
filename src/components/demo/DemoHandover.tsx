@@ -135,13 +135,14 @@ export function DemoHandover({ graph, onNavigate }: DemoHandoverProps) {
             ))}
 
             <div className="handover-group handover-group--alpha">
-              <div className="handover-group-title mono">05_desktop_alpha/</div>
+              <div className="handover-group-title mono">05_desktop_pre_alpha/</div>
               <p>
-                Native <code>.brandos</code> project, recorded audio masters, vector sources and the
-                full exported portal ship inside the Windows desktop build.
+                Native <code>.brandos</code> project, recorded audio masters, batch multi-format
+                exports inside native branded OS folders, and the full exported portal ship inside
+                the Windows desktop build.
               </p>
               <Link href="/download" className="portal-text-btn">
-                Go to the Alpha download
+                Go to the Pre-Alpha download
                 <ArrowUpRight size={14} aria-hidden />
               </Link>
             </div>
@@ -206,8 +207,8 @@ export function DemoHandover({ graph, onNavigate }: DemoHandoverProps) {
           <p>
             Vela is a fictional brand. This page recreates the BrandOS HTML Client Delivery Portal
             experience natively in the browser so judges on macOS, Linux or mobile can inspect the
-            output without installing Windows software. The Windows Alpha generates the full
-            static export from a real <code>.brandos</code> project.
+            output without installing Windows software. The Windows Pre-Alpha Prototype generates
+            the full static export from a real <code>.brandos</code> project.
           </p>
         </div>
         <div className="handover-sample-actions">
@@ -220,7 +221,7 @@ export function DemoHandover({ graph, onNavigate }: DemoHandoverProps) {
             <span aria-hidden>→</span>
           </button>
           <Link href="/download" className="portal-btn portal-btn--ghost portal-btn--sm">
-            Download Windows Alpha
+            Download Windows Pre-Alpha
             <ArrowUpRight size={15} aria-hidden />
           </Link>
         </div>

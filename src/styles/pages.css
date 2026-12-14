@@ -127,6 +127,7 @@
    ════════════════════════════════════════════════════════════════════ */
 
 .section--download {
+  padding-top: clamp(2.25rem, 4vw, 3.25rem);
   background: var(--bg);
 }
 

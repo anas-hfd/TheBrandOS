@@ -155,7 +155,7 @@ export function DemoPortal({ initialGraph, version }: DemoPortalProps) {
           Sample brand &amp; browser-native handover. Recreated from BrandOS&apos;s HTML Client
           Delivery Portal output.{" "}
           <Link href="/download" className="portal-text-btn">
-            Get the Windows Alpha
+            Get the Windows Pre-Alpha
           </Link>
         </p>
       </div>

@@ -60,17 +60,17 @@ const interopSteps = [
 const aiSources = [
   "Canonical tokens & rules",
   "Dependency graph + provenance",
-  "Approved brand assets",
+  "Editable vectorized geometry",
   "Voice identity + consent metadata",
 ];
 
 const aiAgents = [
-  { name: "Canvas", copy: "Vector ideation & refinement" },
-  { name: "Motion", copy: "Timing & keyframe proposals" },
-  { name: "Sound", copy: "Score, SFX & voice synthesis" },
-  { name: "Packaging", copy: "Materials, lighting & structure" },
-  { name: "Web", copy: "Brand-locked sections & copy" },
-  { name: "Handover", copy: "QA and client packaging" },
+  { name: "BYO-AI Providers", copy: "Claude, ChatGPT, Gemini/Flow/Veo & specialist models" },
+  { name: "Canvas (AI→Vector)", copy: "Vectorize AI logos into editable geometry" },
+  { name: "Motion", copy: "Timing, choreography & video model passes" },
+  { name: "Sound", copy: "Score, SFX & Voice-to-Web-Agent continuity" },
+  { name: "Web & Webapps", copy: "Brand-locked sites, webapps & dashboards" },
+  { name: "Batch Handover", copy: "Multi-format export into native OS folders" },
 ];
 
 export default function ArchitecturePage() {
@@ -436,14 +436,16 @@ export default function ArchitecturePage() {
               </div>
               <span className="status-pill status-pill--amber">
                 <span className="dot" aria-hidden />
-                Roadmap · not in Alpha
+                Roadmap · Pre-Alpha Architecture
               </span>
             </div>
 
             <p className="ai-blueprint-lead">
               This is the architecture BrandOS is being built toward — not functionality shipping
-              in the current Windows Alpha. The orchestrator never invents from a blank prompt: it
-              operates inside the Brand Universe, with provenance and explicit guardrails.
+              in the current Pre-Alpha Prototype. BrandOS is model-agnostic (BYO-AI): connect
+              Claude, ChatGPT, Google Gemini/Flow/Veo, or specialized image, video and voice
+              models per job. AI-generated logos vectorize directly into editable BrandOS geometry,
+              never trapped as flat rasters.
             </p>
 
             <div className="ai-blueprint-flow">
@@ -598,7 +600,7 @@ export default function ArchitecturePage() {
               <ArrowUpRight size={17} aria-hidden />
             </Link>
             <Link href="/download" className="btn btn--outline btn--lg">
-              Download Windows Alpha
+              Download Windows Pre-Alpha
             </Link>
           </div>
         </div>

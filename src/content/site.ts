@@ -10,10 +10,10 @@ export const siteConfig = {
   email: "contact@fullstackbrand.co",
   title: "BrandOS — A Brand Is a System, Not a Folder of Disconnected Files",
   description:
-    "BrandOS is a local-first brand operating system built in Rust, Tauri and React. Seven connected studios, one shared Brand Universe, and a real Windows Alpha you can download today.",
+    "BrandOS is a local-first brand operating system built in Rust, Tauri and React. Seven connected studios, one shared Brand Universe, and a working Windows Pre-Alpha Prototype you can download.",
   shortDescription:
     "The local-first brand operating system. Seven connected studios, one shared Brand Universe.",
-  releaseChannel: "Alpha",
+  releaseChannel: "Pre-Alpha Prototype · Active Development",
 } as const;
 
 export interface NavLink {
@@ -34,7 +34,7 @@ export const footerColumns = [
   {
     title: "Product",
     links: [
-      { label: "Download Alpha", href: "/download" },
+      { label: "Download Pre-Alpha", href: "/download" },
       { label: "Live Handover Portal", href: "/demo" },
       { label: "Engineering Architecture", href: "/architecture" },
       { label: "Changelog", href: "/changelog" },

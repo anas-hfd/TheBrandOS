@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/changelog" },
 };
 
-export default function ChangelogPage() {
-  const release = getReleaseMeta();
+export default async function ChangelogPage() {
+  const release = await getReleaseMeta();
   const shipped = changelogEntries.filter((entry) => entry.stage === "shipped").length;
 
   return (
@@ -36,7 +36,7 @@ export default function ChangelogPage() {
             </p>
             <div className="page-hero-meta mono">
               <span>{changelogEntries.length} milestones</span>
-              <span>{shipped} shipped in Alpha</span>
+              <span>{shipped} in Pre-Alpha Prototype</span>
               <span>1 active sprint</span>
               <span>Windows desktop · Rust + Tauri + React</span>
             </div>
@@ -45,11 +45,12 @@ export default function ChangelogPage() {
           <aside className="page-hero-card changelog-current">
             <span className="mono page-hero-card-kicker">Current build</span>
             <h2>
-              {release.channel} {formatVersionLabel(release.version)}
+              {release.channel} · {formatVersionLabel(release.version)}
             </h2>
             <p>
-              The public site, the interactive handover demo and the desktop Alpha ship on one
-              story. The log below is the path that got here.
+              The public site, the interactive handover demo and the desktop Pre-Alpha Prototype
+              ship on one story. BrandOS is in active early development; the log below is the path
+              that got here.
             </p>
             <div className="changelog-current-stats">
               <div>
@@ -66,7 +67,7 @@ export default function ChangelogPage() {
               </div>
             </div>
             <Link href="/download" className="text-link">
-              Download the current Alpha
+              Download the Pre-Alpha Prototype
               <ArrowUpRight size={15} aria-hidden />
             </Link>
           </aside>
@@ -104,7 +105,7 @@ export default function ChangelogPage() {
                         ) : (
                           <span className="status-pill status-pill--live">
                             <span className="dot" aria-hidden />
-                            Shipped in Alpha
+                            Pre-Alpha Prototype
                           </span>
                         )}
                       </div>
@@ -145,8 +146,8 @@ export default function ChangelogPage() {
               <span className="eyebrow">Verify the claims</span>
               <h2>Don&apos;t take the log&apos;s word for it.</h2>
               <p>
-                Every shipped item is either in the Windows Alpha or on display in the live
-                handover portal. The roadmap items stay in the amber column.
+                Every shipped item is either in the Windows Pre-Alpha Prototype or on display in the
+                live handover portal. The roadmap items stay in the amber column.
               </p>
               <div className="changelog-aside-actions">
                 <Link href="/demo" className="btn btn--outline btn--sm">

@@ -86,7 +86,7 @@ export const changelogEntries: ChangelogEntry[] = [
     details: [
       "Whole Artboard and Separate Layers import modes.",
       "Independent layer animation with persistent reload.",
-      "Completed the primary Canvas → Motion pipeline in the Windows Alpha.",
+      "Completed the primary Canvas → Motion pipeline in the Windows Pre-Alpha Prototype.",
     ],
   },
   {
@@ -108,10 +108,10 @@ export const changelogEntries: ChangelogEntry[] = [
     tag: null,
     stage: "shipped",
     summary:
-      "Closed the final mile: branded OS folders, structured export packages, provenance manifests and the HTML Client Delivery Portal.",
+      "Closed the final mile: unified Brand Iconography and batch export into one delivery pipeline — native branded OS folders, multi-format/multi-dimension exports, provenance manifests and the HTML Client Delivery Portal.",
     details: [
-      "512 / 256 / 128 / 32 px branded folder icon studio.",
-      "Structured directory export with provenance manifests.",
+      "512 / 256 / 128 / 32 px native branded OS folder system + business file architecture.",
+      "Batch export for Vectors, Images, Videos, GIFs and Audio across custom dimensions.",
       "Exported HTML Client Delivery Portal — recreated live at theBrandOS.tech/demo.",
     ],
   },

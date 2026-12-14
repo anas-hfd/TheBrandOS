@@ -28,7 +28,7 @@ export function SiteFooter({ version, channel }: SiteFooterProps) {
           </p>
           <div className="footer-status mono">
             <span className="dot dot--emerald" aria-hidden />
-            {channel} {formatVersionLabel(version)} · Windows desktop
+            {channel} · {formatVersionLabel(version)} · Windows desktop
           </div>
           <a
             className="footer-fund-link"

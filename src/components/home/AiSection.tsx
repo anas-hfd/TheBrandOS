@@ -15,21 +15,53 @@ import {
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const studioAi = [
-  { name: "Canvas", copy: "Visual concepts, vector refinement and mark variants.", icon: PenTool },
-  { name: "Motion", copy: "Choreography, timing and keyframe assistance.", icon: Film },
-  { name: "Sound", copy: "Music, SFX, voiceover and sonic identity.", icon: Music2 },
-  { name: "Packaging", copy: "Structures, materials, lighting and staging.", icon: Package },
-  { name: "Web", copy: "Brand-locked structure, sections and copy.", icon: Monitor },
-  { name: "Assets", copy: "Classify, organize and surface canonical resources.", icon: Boxes },
-  { name: "Iconography", copy: "Icon families and branded folder composition.", icon: FolderOpen },
-  { name: "Handover", copy: "QA checks and client-ready package organization.", icon: Archive },
+  {
+    name: "Canvas (AI-to-Vector)",
+    copy: "Generate concepts with any image model, then vectorize every logo into editable BrandOS geometry — never trapped as flat rasters.",
+    icon: PenTool,
+  },
+  {
+    name: "Motion",
+    copy: "Choreography, timing and keyframe assistance powered by specialized video & motion models.",
+    icon: Film,
+  },
+  {
+    name: "Sound",
+    copy: "Music, SFX, voiceover and canonical brand voice identities built for cross-studio reuse.",
+    icon: Music2,
+  },
+  {
+    name: "Packaging",
+    copy: "Structures, materials, lighting and staging grounded in Brand Universe tokens.",
+    icon: Package,
+  },
+  {
+    name: "Web & Webapps",
+    copy: "Brand-locked websites, webapps and dashboards driven by your connected reasoning model.",
+    icon: Monitor,
+  },
+  {
+    name: "Assets & Content",
+    copy: "Model-agnostic content creation, asset classification and canonical resource discovery.",
+    icon: Boxes,
+  },
+  {
+    name: "Iconography",
+    copy: "Native branded folder styling and complete business file architecture across teams.",
+    icon: FolderOpen,
+  },
+  {
+    name: "Batch Export",
+    copy: "QA checks and unified batch export across formats, dimensions and branded OS folders.",
+    icon: Archive,
+  },
 ];
 
 const voiceSteps = [
   {
     index: "01",
     title: "Capture or select a voice",
-    copy: "Record an authorized spokesperson or choose a compatible AI voice provider.",
+    copy: "Record an authorized spokesperson or connect any AI voice provider in Sound Studio.",
     icon: Mic,
   },
   {
@@ -46,8 +78,8 @@ const voiceSteps = [
   },
   {
     index: "04",
-    title: "Deploy to the live website",
-    copy: "Embed Brand Assistants and Voice Agents in Web Studio sites, with spoken responses where enabled.",
+    title: "Deploy to websites & webapps",
+    copy: "Power live AI Voice Agents and Brand Assistants inside the brand's websites and webapps.",
     icon: Monitor,
   },
 ];
@@ -59,23 +91,27 @@ export function AiSection() {
         <SectionHeading
           tone="amber"
           index="AI"
-          eyebrow="Next architecture phase · Brand-governed AI"
+          eyebrow="Next architecture phase · Model-agnostic BYO-AI"
           title={
             <>
-              AI that doesn&apos;t hallucinate off-brand — because it lives{" "}
-              <span className="title-em title-em--amber">inside the Brand Operating System.</span>
+              AI that doesn&apos;t lock you into one model — or leave assets{" "}
+              <span className="title-em title-em--amber">trapped outside your brand.</span>
             </>
           }
           lead={
             <>
               <p>
-                Generic generators produce isolated assets with no memory of geometry, typography,
-                provenance or rules. BrandOS already owns the Brand Universe and Dependency Graph
-                — so AI is being architected at two deep layers, then extended into a third.
+                Generic generators force vendor lock-in and spit out isolated flat files with zero
+                memory of your geometry, typography or rules. BrandOS is architected as a{" "}
+                <strong>model-agnostic (BYO-AI)</strong> operating system: connect any AI provider —
+                Claude, ChatGPT, Google Gemini, Flow, Veo, and specialized image, video and voice
+                models — for the exact job at hand: visual identity, motion, content creation, and
+                full websites and webapps (including dashboards).
               </p>
               <p>
-                That third layer is brand voice: a recognizable identity that carries from Sound
-                Studio into the website&apos;s live assistants.
+                Every AI-generated logo is automatically vectorized into editable geometry inside
+                the canonical BrandOS production cycle — never trapped as a flat raster — while
+                Sound Studio voices carry straight into live website and webapp Voice Agents.
               </p>
             </>
           }
@@ -87,8 +123,9 @@ export function AiSection() {
             Roadmap architecture
           </span>
           <p>
-            <strong>Not available in the current Windows Alpha.</strong> Everything in this section
-            describes the next architecture phase. It is not presented as a shipping feature.
+            <strong>Not available in the current Pre-Alpha Prototype.</strong> Everything in this
+            section describes the next architecture phase. It is not presented as a shipping
+            feature.
           </p>
           <Clock size={18} aria-hidden />
         </div>
@@ -96,35 +133,36 @@ export function AiSection() {
         <div className="ai-grid">
           <article className="ai-card">
             <div className="ai-card-head">
-              <span className="ai-layer mono">Layer 01 / Universe-level</span>
+              <span className="ai-layer mono">Layer 01 / Model-agnostic BYO-AI</span>
               <span className="ai-icon" aria-hidden>
                 <Boxes size={20} strokeWidth={1.7} />
               </span>
             </div>
-            <h3>BrandOS Intelligence</h3>
+            <h3>Connect any model. Own the source truth.</h3>
             <p className="copy">
-              An overarching brand-aware orchestrator connected directly to canonical tokens,
-              visual rules, provenance and dependency links.
+              Bring Claude, ChatGPT, Google Gemini/Flow/Veo, or specialized image, video and voice
+              providers — orchestrated through canonical tokens, visual rules and the dependency
+              graph.
             </p>
             <ul className="ai-list">
-              <li>Interpret briefs against canonical brand context</li>
-              <li>Check consistency across every studio</li>
-              <li>Coordinate multi-stage creative workflows</li>
+              <li>Zero model lock-in: pick the best AI per creative task</li>
+              <li>AI-generated logos vectorize directly into editable Canvas geometry</li>
+              <li>Generate visual identity, motion, content, websites &amp; dashboards</li>
               <li>Propose updates without breaking editable source truth</li>
             </ul>
           </article>
 
           <article className="ai-card">
             <div className="ai-card-head">
-              <span className="ai-layer mono">Layer 02 / Studio-native</span>
+              <span className="ai-layer mono">Layer 02 / Studio-native &amp; AI-to-Vector</span>
               <span className="ai-icon" aria-hidden>
                 <PenTool size={20} strokeWidth={1.7} />
               </span>
             </div>
-            <h3>Specialist AI in every studio</h3>
+            <h3>Specialist AI inside every studio</h3>
             <p className="copy">
-              Purpose-built assistance tuned to each discipline, operating on the same Brand
-              Universe instead of guessing from scratch.
+              Each discipline routes to the best-fit model while outputs enter the canonical
+              BrandOS cycle as editable vectors, scenes, code and packages.
             </p>
             <ul className="ai-spec-grid">
               {studioAi.map((item) => {
@@ -145,15 +183,15 @@ export function AiSection() {
           <article className="ai-card ai-card--voice">
             <div className="ai-voice-head">
               <div>
-                <span className="ai-layer mono">Layer 03 / Brand voice continuity</span>
+                <span className="ai-layer mono">Layer 03 / Voice-to-Web-Agent continuity</span>
                 <h3>A brand&apos;s voice shouldn&apos;t end at a promo video.</h3>
               </div>
               <p className="copy">
-                The exact voice crafted in Sound Studio — recorded from an authorized spokesperson
-                or generated through an integrated AI voice provider — becomes a first-class Brand
-                Universe asset. That same canonical voice can score motion reveals and power
-                interactive AI Voice Agents and Brand Assistants embedded in the website you
-                build in Web Studio.
+                Any voice crafted in Sound Studio — whether human-recorded by an authorized speaker
+                or generated via a connected AI voice provider — becomes a first-class Brand
+                Universe asset. That exact canonical voice scores your motion reveals and directly
+                powers live AI Voice Agents and Brand Assistants embedded inside the brand&apos;s
+                websites and webapps.
               </p>
             </div>
 

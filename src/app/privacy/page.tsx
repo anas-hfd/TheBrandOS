@@ -160,8 +160,8 @@ export default function PrivacyPage() {
                 under applicable data-protection laws; we will honor applicable requests.
               </p>
               <p>
-                Children under 16 should not submit the signup form. The Alpha and the site are
-                intended for professional audiences.
+                Children under 16 should not submit the signup form. The Pre-Alpha Prototype and
+                the site are intended for professional audiences.
               </p>
             </>
           ),
