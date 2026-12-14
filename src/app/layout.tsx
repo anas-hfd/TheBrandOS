@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
-import { GeistSerif } from "geist/font/serif";
 import { headers } from "next/headers";
 import type { ReactNode } from "react";
 
@@ -13,8 +12,6 @@ import { getReleaseMeta } from "@/lib/release";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "@/styles/layout.css";
-import "@/styles/home.css";
-import "@/styles/pages.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -99,7 +96,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable} ${GeistSerif.variable}`}
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
       <body>
         <a href="#main" className="skip-link">

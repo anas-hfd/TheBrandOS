@@ -34,6 +34,9 @@ const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   reactStrictMode: true,
+  images: {
+    unoptimized: true,
+  },
   turbopack: {
     root: process.cwd(),
   },

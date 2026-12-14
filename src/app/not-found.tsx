@@ -3,6 +3,8 @@ import Link from "next/link";
 
 import { BrandMark } from "@/components/site/BrandMark";
 
+import "@/styles/pages.css";
+
 export default function NotFound() {
   return (
     <section className="error-page">

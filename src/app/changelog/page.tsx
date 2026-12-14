@@ -6,6 +6,8 @@ import { changelogEntries } from "@/content/changelog";
 import { getReleaseMeta } from "@/lib/release";
 import { formatDate, formatVersionLabel } from "@/lib/utils";
 
+import "@/styles/pages.css";
+
 export const metadata: Metadata = {
   title: "Changelog",
   description:

@@ -26,6 +26,8 @@ import { resolveMediaSource } from "@/lib/media";
 import { getReleaseMeta } from "@/lib/release";
 import { formatVersionLabel } from "@/lib/utils";
 
+import "@/styles/home.css";
+
 export const metadata: Metadata = {
   title: { absolute: siteConfig.title },
   description: siteConfig.description,

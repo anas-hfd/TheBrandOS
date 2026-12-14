@@ -1,3 +1,4 @@
+import { GeistSerif } from "geist/font/serif";
 import type { Metadata } from "next";
 
 import { DemoPortal } from "@/components/demo/DemoPortal";
@@ -32,7 +33,7 @@ export default async function DemoPage() {
   const release = await getReleaseMeta();
 
   return (
-    <div className="page demo-page">
+    <div className={`page demo-page ${GeistSerif.variable}`}>
       <section className="demo-intro">
         <div className="container demo-intro-inner">
           <div className="demo-intro-title">

@@ -15,6 +15,8 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import "@/styles/pages.css";
+
 export const metadata: Metadata = {
   title: "Engineering Architecture",
   description:

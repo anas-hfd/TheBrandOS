@@ -4,6 +4,8 @@ import { ArrowUpRight, Home, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
 
+import "@/styles/pages.css";
+
 export default function GlobalError({
   error,
   reset,

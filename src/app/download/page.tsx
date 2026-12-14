@@ -16,6 +16,8 @@ import { CopyButton } from "@/components/ui/CopyButton";
 import { getPublicRelease, type PublicArtifact } from "@/lib/release";
 import { formatBytes, formatDate, formatVersionLabel } from "@/lib/utils";
 
+import "@/styles/pages.css";
+
 export const metadata: Metadata = {
   title: "Download the Windows Pre-Alpha Prototype",
   description:
