@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0",
+  "product": "BrandOS Desktop",
+  "channel": "Alpha",
+  "version": "0.1.0-alpha",
+  "releasedAt": null,
+  "signed": false,
+  "notes": [
+    "Local-first desktop core built in Rust, Tauri and React, with durable .brandos project persistence and the security-hardened brandos:// asset protocol.",
+    "Canvas Studio vector authoring with async batched saves, plus Whole Artboard and Separate Layers import into the 5-region Motion Studio IDE.",
+    "Sound Studio with a multitrack timeline, shared Motion timebase and live synchronized Motion preview.",
+    "Packaging dielines and shared 3D visualization, 512 / 256 / 128 / 32 px branded folders, and HTML Client Delivery Portal export."
+  ],
+  "requirements": [
+    "Windows 10 or Windows 11 (64-bit)",
+    "8 GB RAM or more recommended",
+    "500 MB free disk space",
+    "Microsoft Edge WebView2 runtime (included with Windows 11; installable on Windows 10)"
+  ],
+  "knownLimitations": [
+    "This is an early Alpha: expect rough edges and schema changes between builds.",
+    "AI Universe orchestration, studio AI agents and Voice-to-Web continuity are roadmap items and are not included in this build.",
+    "Cross-studio fidelity, expanded packaging archetypes and keyframe curve editing are still in the active sprint.",
+    "The installer may be unsigned; verify the published SHA-256 before running if Windows shows a publisher warning."
+  ],
+  "artifacts": [
+    {
+      "id": "windows-installer",
+      "label": "Windows Alpha installer",
+      "description": "Recommended for most people. Installs BrandOS Desktop for the current Windows user.",
+      "filename": "BrandOS_0.1.0-alpha_x64-setup.exe",
+      "file": "BrandOS_0.1.0-alpha_x64-setup.exe",
+      "format": "EXE",
+      "platform": "Windows 10 / 11 · 64-bit",
+      "kind": "installer",
+      "recommended": true,
+      "sizeBytes": null,
+      "sha256": null
+    },
+    {
+      "id": "windows-portable",
+      "label": "Windows Alpha portable",
+      "description": "No-install archive. Extract the ZIP and run BrandOS.exe from the folder.",
+      "filename": "BrandOS_0.1.0-alpha_x64-portable.zip",
+      "file": "BrandOS_0.1.0-alpha_x64-portable.zip",
+      "format": "ZIP",
+      "platform": "Windows 10 / 11 · 64-bit",
+      "kind": "portable",
+      "recommended": false,
+      "sizeBytes": null,
+      "sha256": null
+    },
+    {
+      "id": "sample-project",
+      "label": "Vela sample project",
+      "description": "Ready-to-open .brandos sample project to explore the connected studios immediately.",
+      "filename": "BrandOS_Sample.brandos",
+      "file": "BrandOS_Sample.brandos",
+      "format": ".brandos",
+      "platform": "BrandOS Desktop Alpha",
+      "kind": "sample",
+      "recommended": false,
+      "sizeBytes": null,
+      "sha256": null
+    }
+  ]
+}

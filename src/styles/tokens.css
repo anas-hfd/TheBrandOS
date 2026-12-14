@@ -1,0 +1,85 @@
+:root {
+  /* ── Core canvas & ink ──────────────────────────────────────────── */
+  --bg: #09090b;
+  --bg-2: #0b0b0e;
+  --bg-3: #0e0e13;
+  --surface: #111115;
+  --surface-2: #15151b;
+  --surface-3: #1a1a22;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --line-soft: rgba(255, 255, 255, 0.05);
+
+  /* ── Type colour ────────────────────────────────────────────────── */
+  --text: #f4f4f5;
+  --text-2: #a1a1aa;
+  --text-3: #71717a;
+  --ink-on-light: #111315;
+
+  /* ── Brand accents ──────────────────────────────────────────────── */
+  --violet: #7c3aed;
+  --violet-bright: #a855f7;
+  --violet-light: #c4b5fd;
+  --violet-soft: rgba(124, 58, 237, 0.14);
+  --violet-line: rgba(168, 85, 247, 0.36);
+  --violet-glow: rgba(124, 58, 237, 0.32);
+
+  --emerald: #10b981;
+  --emerald-light: #6ee7b7;
+  --emerald-soft: rgba(16, 185, 129, 0.12);
+  --emerald-line: rgba(16, 185, 129, 0.36);
+
+  --amber: #f59e0b;
+  --amber-light: #fcd34d;
+  --amber-soft: rgba(245, 158, 11, 0.12);
+  --amber-line: rgba(245, 158, 11, 0.36);
+
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --danger-line: rgba(248, 113, 113, 0.32);
+
+  /* ── Vela demo brand tokens ─────────────────────────────────────── */
+  --signal: #ff5c35;
+  --signal-deep: #e8481f;
+  --signal-soft: rgba(255, 92, 53, 0.12);
+  --vela-ink: #111315;
+  --vela-ink-2: #1b1e22;
+  --bone: #f4efe7;
+  --bone-2: #eae3d7;
+  --bone-3: #ddd4c5;
+  --bone-line: rgba(17, 19, 21, 0.14);
+  --bone-line-strong: rgba(17, 19, 21, 0.25);
+  --bone-muted: #666059;
+  --tide: #0f766e;
+  --honey: #e8b04b;
+
+  /* ── Typography ─────────────────────────────────────────────────── */
+  --font-sans: var(--font-geist-sans), "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --font-serif: var(--font-geist-serif), Georgia, "Times New Roman", serif;
+
+  /* ── Layout ─────────────────────────────────────────────────────── */
+  --container: 1320px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --header-h: 68px;
+  --section-pad: clamp(4.75rem, 9vw, 8.5rem);
+
+  /* ── Radii, shadows, motion ─────────────────────────────────────── */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --shadow-card: 0 24px 70px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 0 1px rgba(124, 58, 237, 0.18), 0 24px 70px rgba(0, 0, 0, 0.45);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --max-copy: 65ch;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-h: 62px;
+  }
+}

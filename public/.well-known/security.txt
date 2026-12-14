@@ -1,0 +1,5 @@
+Contact: mailto:contact@fullstackbrand.co
+Expires: 2027-12-14T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://theBrandOS.tech/.well-known/security.txt
+Policy: https://theBrandOS.tech/security

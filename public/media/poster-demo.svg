@@ -1,0 +1,145 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BrandOS product demonstration poster: Inside BrandOS, from Canvas to client handover, with six timed chapters.">
+  <defs>
+    <linearGradient id="demo-bg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B0A10"/>
+      <stop offset="0.5" stop-color="#09090C"/>
+      <stop offset="1" stop-color="#070709"/>
+    </linearGradient>
+    <radialGradient id="demo-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(250 170) rotate(48) scale(640 560)">
+      <stop offset="0" stop-color="#7C3AED" stop-opacity="0.36"/>
+      <stop offset="0.5" stop-color="#7C3AED" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="demo-glow-warm" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1420 720) rotate(-120) scale(520 420)">
+      <stop offset="0" stop-color="#FF5C35" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#FF5C35" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="demo-accent" x1="96" y1="300" x2="760" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EDE9FE"/>
+      <stop offset="0.5" stop-color="#C084FC"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <pattern id="demo-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="demo-mask-fade" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(760 420) rotate(90) scale(540 860)">
+      <stop offset="0" stop-color="white" stop-opacity="0.9"/>
+      <stop offset="0.7" stop-color="white" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="demo-grid-mask">
+      <rect width="1600" height="900" fill="url(#demo-mask-fade)"/>
+    </mask>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#demo-bg)"/>
+  <rect width="1600" height="900" fill="url(#demo-grid)" mask="url(#demo-grid-mask)"/>
+  <rect width="1600" height="900" fill="url(#demo-glow)"/>
+  <rect width="1600" height="900" fill="url(#demo-glow-warm)"/>
+
+  <!-- Top meta -->
+  <g font-family="'Geist Mono', Consolas, 'Courier New', monospace" font-size="14" letter-spacing="4" fill="#A1A1AA">
+    <text x="96" y="116">BRANDOS / FILM 02</text>
+    <text x="1504" y="116" text-anchor="end" fill="#71717A">DESKTOP CAPTURE / 1080P / UNEDITED</text>
+  </g>
+  <line x1="96" y1="140" x2="1504" y2="140" stroke="#FFFFFF" stroke-opacity="0.1"/>
+
+  <!-- Title block -->
+  <g font-family="'Geist Sans', 'Segoe UI', Inter, Arial, sans-serif">
+    <text x="92" y="282" font-weight="700" font-size="96" letter-spacing="-5" fill="#F4F4F5">Inside BrandOS</text>
+    <text x="96" y="352" font-weight="600" font-size="40" letter-spacing="-1.6" fill="url(#demo-accent)">Canvas → client handover.</text>
+    <text x="96" y="424" font-size="20" fill="#A1A1AA">One real project moves through Canvas, Motion, Sound,</text>
+    <text x="96" y="454" font-size="20" fill="#A1A1AA">Packaging, Iconography, Web, the graph and the portal.</text>
+  </g>
+
+  <!-- Workflow glyph: vector path + anchors -->
+  <g>
+    <rect x="96" y="506" width="700" height="124" rx="18" fill="#0E0E14" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <g stroke="#FFFFFF" stroke-opacity="0.06">
+      <line x1="140" y1="506" x2="140" y2="630"/>
+      <line x1="196" y1="506" x2="196" y2="630"/>
+      <line x1="252" y1="506" x2="252" y2="630"/>
+      <line x1="308" y1="506" x2="308" y2="630"/>
+      <line x1="364" y1="506" x2="364" y2="630"/>
+      <line x1="420" y1="506" x2="420" y2="630"/>
+      <line x1="476" y1="506" x2="476" y2="630"/>
+      <line x1="532" y1="506" x2="532" y2="630"/>
+      <line x1="588" y1="506" x2="588" y2="630"/>
+      <line x1="644" y1="506" x2="644" y2="630"/>
+      <line x1="700" y1="506" x2="700" y2="630"/>
+      <line x1="756" y1="506" x2="756" y2="630"/>
+    </g>
+    <path d="M156 598 C 250 512, 356 616, 460 566 S 650 536, 748 548" stroke="#A855F7" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <line x1="156" y1="598" x2="216" y2="522" stroke="#C4B5FD" stroke-opacity="0.7" stroke-dasharray="4 4"/>
+    <line x1="748" y1="548" x2="688" y2="596" stroke="#C4B5FD" stroke-opacity="0.7" stroke-dasharray="4 4"/>
+    <rect x="149" y="591" width="14" height="14" fill="#0E0E14" stroke="#F4F4F5" stroke-width="2"/>
+    <rect x="741" y="541" width="14" height="14" fill="#A855F7" stroke="#F4F4F5" stroke-width="2"/>
+    <circle cx="216" cy="522" r="5" fill="#0E0E14" stroke="#C4B5FD" stroke-width="2"/>
+    <circle cx="688" cy="596" r="5" fill="#0E0E14" stroke="#C4B5FD" stroke-width="2"/>
+    <g font-family="'Geist Mono', Consolas, monospace" font-size="11" letter-spacing="2.4" fill="#71717A">
+      <text x="120" y="660">VECTOR-FIRST / SEPARATE LAYERS / SHARED 4.8 S TIMEBASE / SHA-256 VERIFIED</text>
+    </g>
+  </g>
+
+  <!-- Chapter rail -->
+  <g>
+    <text x="1012" y="178" font-family="'Geist Mono', Consolas, monospace" font-size="13" letter-spacing="3.2" fill="#A1A1AA">CHAPTERS / 01:30</text>
+    <line x1="1012" y1="198" x2="1504" y2="198" stroke="#FFFFFF" stroke-opacity="0.14"/>
+
+    <!-- 01 -->
+    <g>
+      <text x="1012" y="244" font-family="'Geist Mono', Consolas, monospace" font-size="15" fill="#C4B5FD">0:00</text>
+      <text x="1082" y="244" font-family="'Geist Sans', 'Segoe UI', Arial, sans-serif" font-size="21" font-weight="600" fill="#F4F4F5">Canvas</text>
+      <text x="1082" y="268" font-family="'Geist Sans', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#A1A1AA">Draw the BrandOS vector mark</text>
+      <line x1="1012" y1="290" x2="1504" y2="290" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    </g>
+    <!-- 02 -->
+    <g>
+      <text x="1012" y="332" font-family="'Geist Mono', Consolas, monospace" font-size="15" fill="#C4B5FD">0:15</text>
+      <text x="1082" y="332" font-family="'Geist Sans', 'Segoe UI', Arial, sans-serif" font-size="21" font-weight="600" fill="#F4F4F5">Motion</text>
+      <text x="1082" y="356" font-family="'Geist Sans', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#A1A1AA">Import Separate Layers, then play</text>
+      <line x1="1012" y1="378" x2="1504" y2="378" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    </g>
+    <!-- 03 -->
+    <g>
+      <text x="1012" y="420" font-family="'Geist Mono', Consolas, monospace" font-size="15" fill="#C4B5FD">0:35</text>
+      <text x="1082" y="420" font-family="'Geist Sans', 'Segoe UI', Arial, sans-serif" font-size="21" font-weight="600" fill="#F4F4F5">Sound</text>
+      <text x="1082" y="444" font-family="'Geist Sans', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#A1A1AA">Synchronized Motion preview</text>
+      <line x1="1012" y1="466" x2="1504" y2="466" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    </g>
+    <!-- 04 -->
+    <g>
+      <text x="1012" y="508" font-family="'Geist Mono', Consolas, monospace" font-size="15" fill="#C4B5FD">0:50</text>
+      <text x="1082" y="508" font-family="'Geist Sans', 'Segoe UI', Arial, sans-serif" font-size="21" font-weight="600" fill="#F4F4F5">Iconography</text>
+      <text x="1082" y="532" font-family="'Geist Sans', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#A1A1AA">Branded folders at four sizes</text>
+      <line x1="1012" y1="554" x2="1504" y2="554" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    </g>
+    <!-- 05 -->
+    <g>
+      <text x="1012" y="596" font-family="'Geist Mono', Consolas, monospace" font-size="15" fill="#C4B5FD">1:05</text>
+      <text x="1082" y="596" font-family="'Geist Sans', 'Segoe UI', Arial, sans-serif" font-size="21" font-weight="600" fill="#F4F4F5">Web, graph &amp; portal</text>
+      <text x="1082" y="620" font-family="'Geist Sans', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#A1A1AA">The exported HTML client handover</text>
+      <line x1="1012" y1="642" x2="1504" y2="642" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    </g>
+    <!-- 06 -->
+    <g>
+      <text x="1012" y="684" font-family="'Geist Mono', Consolas, monospace" font-size="15" fill="#FCD34D">1:20</text>
+      <text x="1082" y="684" font-family="'Geist Sans', 'Segoe UI', Arial, sans-serif" font-size="21" font-weight="600" fill="#F4F4F5">Closing card</text>
+      <text x="1082" y="708" font-family="'Geist Sans', 'Segoe UI', Arial, sans-serif" font-size="15" fill="#A1A1AA">AI Universe &amp; voice roadmap</text>
+    </g>
+  </g>
+
+  <!-- Status chip -->
+  <g>
+    <rect x="1012" y="742" width="278" height="34" rx="17" fill="#0E1714" stroke="#10B981" stroke-opacity="0.4"/>
+    <circle cx="1034" cy="759" r="4" fill="#10B981"/>
+    <text x="1048" y="763" font-family="'Geist Mono', Consolas, monospace" font-size="11.5" letter-spacing="2.4" fill="#6EE7B7">VERIFIED ALPHA WORKFLOWS ONLY</text>
+  </g>
+
+  <!-- Edge frame ticks -->
+  <g stroke="#FFFFFF" stroke-opacity="0.18">
+    <path d="M40 64V40H64"/>
+    <path d="M1560 64V40H1536"/>
+    <path d="M40 836V860H64"/>
+  </g>
+</svg>

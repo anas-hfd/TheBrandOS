@@ -1,0 +1,163 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BrandOS intro film poster: Seven tools. Zero memory. One system.">
+  <defs>
+    <linearGradient id="intro-bg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B0B10"/>
+      <stop offset="0.55" stop-color="#09090C"/>
+      <stop offset="1" stop-color="#070709"/>
+    </linearGradient>
+    <radialGradient id="intro-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1230 250) rotate(90) scale(560 560)">
+      <stop offset="0" stop-color="#7C3AED" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#7C3AED" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="intro-glow-2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(140 820) rotate(-30) scale(460 320)">
+      <stop offset="0" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="intro-accent" x1="96" y1="400" x2="640" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EDE9FE"/>
+      <stop offset="0.45" stop-color="#C084FC"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="intro-core" x1="1128" y1="348" x2="1272" y2="492" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#6D28D9"/>
+    </linearGradient>
+    <pattern id="intro-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="intro-mask-fade" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(760 420) rotate(90) scale(560 860)">
+      <stop offset="0" stop-color="white" stop-opacity="0.9"/>
+      <stop offset="0.7" stop-color="white" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="intro-grid-mask">
+      <rect width="1600" height="900" fill="url(#intro-mask-fade)"/>
+    </mask>
+    <filter id="intro-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="38"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1600" height="900" fill="url(#intro-bg)"/>
+  <rect width="1600" height="900" fill="url(#intro-grid)" mask="url(#intro-grid-mask)"/>
+  <rect width="1600" height="900" fill="url(#intro-glow)"/>
+  <rect width="1600" height="900" fill="url(#intro-glow-2)"/>
+
+  <!-- Top meta -->
+  <g font-family="'Geist Mono', Consolas, 'Courier New', monospace" font-size="14" letter-spacing="4" fill="#A1A1AA">
+    <text x="96" y="116">BRANDOS / FILM 01</text>
+    <text x="1504" y="116" text-anchor="end" fill="#71717A">LOCAL / .BRANDOS / RUST + TAURI + REACT</text>
+  </g>
+  <line x1="96" y1="140" x2="1504" y2="140" stroke="#FFFFFF" stroke-opacity="0.1"/>
+
+  <!-- Headline block -->
+  <g font-family="'Geist Sans', 'Segoe UI', Inter, Arial, sans-serif" font-weight="700" font-size="88" letter-spacing="-4.5">
+    <text x="92" y="292" fill="#F4F4F5">Seven tools.</text>
+    <text x="92" y="386" fill="#F4F4F5">Zero memory.</text>
+    <text x="92" y="480" fill="url(#intro-accent)">One system.</text>
+  </g>
+
+  <g font-family="'Geist Sans', 'Segoe UI', Inter, Arial, sans-serif">
+    <text x="96" y="552" font-size="23" font-weight="500" fill="#E4E4E7">Fragmentation is the tax.</text>
+    <text x="96" y="586" font-size="20" fill="#A1A1AA">One connected Brand Universe is the fix.</text>
+  </g>
+
+  <!-- Mini facts -->
+  <g font-family="'Geist Mono', Consolas, monospace" font-size="13" letter-spacing="3.5" fill="#A1A1AA">
+    <rect x="96" y="642" width="158" height="38" rx="19" fill="#111115" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <text x="175" y="666" text-anchor="middle" fill="#DDD6FE">7 STUDIOS</text>
+    <rect x="266" y="642" width="166" height="38" rx="19" fill="#111115" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <text x="349" y="666" text-anchor="middle" fill="#DDD6FE">1 BRAND GRAPH</text>
+    <rect x="444" y="642" width="122" height="38" rx="19" fill="#0C1815" stroke="#10B981" stroke-opacity="0.4"/>
+    <text x="505" y="666" text-anchor="middle" fill="#6EE7B7">SYNCED</text>
+  </g>
+
+  <!-- Orbital system -->
+  <g>
+    <!-- orbit rings -->
+    <circle cx="1196" cy="462" r="292" stroke="#FFFFFF" stroke-opacity="0.1" stroke-dasharray="2 9"/>
+    <circle cx="1196" cy="462" r="212" stroke="#A855F7" stroke-opacity="0.22"/>
+    <circle cx="1196" cy="462" r="128" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <circle cx="1196" cy="462" r="302" stroke="#A855F7" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="30 16"/>
+
+    <!-- node links -->
+    <g stroke="#A855F7" stroke-opacity="0.5" stroke-width="1.3">
+      <line x1="1196" y1="462" x2="1196" y2="200"/>
+      <line x1="1196" y1="462" x2="1401" y2="299"/>
+      <line x1="1196" y1="462" x2="1451" y2="520"/>
+      <line x1="1196" y1="462" x2="1310" y2="698"/>
+      <line x1="1196" y1="462" x2="1082" y2="698"/>
+      <line x1="1196" y1="462" x2="941" y2="520"/>
+      <line x1="1196" y1="462" x2="991" y2="299"/>
+    </g>
+    <g stroke="#DDD6FE" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="2 10" stroke-linecap="round">
+      <line x1="1196" y1="462" x2="1196" y2="200"/>
+      <line x1="1196" y1="462" x2="1401" y2="299"/>
+      <line x1="1196" y1="462" x2="1451" y2="520"/>
+      <line x1="1196" y1="462" x2="1310" y2="698"/>
+    </g>
+
+    <!-- core -->
+    <circle cx="1196" cy="462" r="98" fill="#7C3AED" fill-opacity="0.16" filter="url(#intro-blur)"/>
+    <rect x="1124" y="390" width="144" height="144" rx="38" fill="#111117" stroke="#A855F7" stroke-opacity="0.7" stroke-width="1.6"/>
+    <rect x="1148" y="414" width="96" height="96" rx="26" fill="url(#intro-core)"/>
+    <g stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M1178 440h20c9 0 15 5 15 12 0 6-4 9.5-10 10.8 8.3 1.2 13 6 13 13 0 9-6.7 14-17.3 14h-20.7"/>
+    </g>
+    <g fill="#FFFFFF">
+      <circle cx="1178" cy="440" r="7.4"/>
+      <circle cx="1178" cy="463" r="7.4"/>
+      <circle cx="1178" cy="489" r="7.4"/>
+    </g>
+    <g font-family="'Geist Mono', Consolas, monospace" font-size="11.5" letter-spacing="2.6" text-anchor="middle">
+      <text x="1196" y="566" fill="#DDD6FE">BRAND UNIVERSE</text>
+      <text x="1196" y="584" fill="#71717A">CANONICAL TRUTH</text>
+    </g>
+
+    <!-- orbit nodes -->
+    <g font-family="'Geist Sans', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="19" text-anchor="middle">
+      <!-- Canvas -->
+      <circle cx="1196" cy="200" r="37" fill="#14131B" stroke="#A855F7" stroke-opacity="0.65" stroke-width="1.5"/>
+      <text x="1196" y="207" fill="#F4F4F5">C</text>
+      <text x="1196" y="156" font-family="'Geist Mono', Consolas, monospace" font-size="11" letter-spacing="2.4" fill="#A1A1AA">CANVAS</text>
+      <!-- Motion -->
+      <circle cx="1401" cy="299" r="37" fill="#14131B" stroke="#A855F7" stroke-opacity="0.65" stroke-width="1.5"/>
+      <text x="1401" y="306" fill="#F4F4F5">M</text>
+      <text x="1453" y="304" font-family="'Geist Mono', Consolas, monospace" font-size="11" letter-spacing="2.4" fill="#A1A1AA">MOTION</text>
+      <!-- Packaging -->
+      <circle cx="1451" cy="520" r="37" fill="#14131B" stroke="#A855F7" stroke-opacity="0.65" stroke-width="1.5"/>
+      <text x="1451" y="527" fill="#F4F4F5">P</text>
+      <text x="1502" y="525" font-family="'Geist Mono', Consolas, monospace" font-size="11" letter-spacing="2.4" fill="#A1A1AA">PACK</text>
+      <!-- Web -->
+      <circle cx="1310" cy="698" r="37" fill="#14131B" stroke="#A855F7" stroke-opacity="0.65" stroke-width="1.5"/>
+      <text x="1310" y="705" fill="#F4F4F5">W</text>
+      <text x="1310" y="760" font-family="'Geist Mono', Consolas, monospace" font-size="11" letter-spacing="2.4" fill="#A1A1AA">WEB</text>
+      <!-- Iconography -->
+      <circle cx="1082" cy="698" r="37" fill="#14131B" stroke="#A855F7" stroke-opacity="0.65" stroke-width="1.5"/>
+      <text x="1082" y="705" fill="#F4F4F5">I</text>
+      <text x="1082" y="760" font-family="'Geist Mono', Consolas, monospace" font-size="11" letter-spacing="2.4" fill="#A1A1AA">ICONS</text>
+      <!-- Sound -->
+      <circle cx="941" cy="520" r="37" fill="#14131B" stroke="#A855F7" stroke-opacity="0.65" stroke-width="1.5"/>
+      <text x="941" y="527" fill="#F4F4F5">S</text>
+      <text x="890" y="525" font-family="'Geist Mono', Consolas, monospace" font-size="11" letter-spacing="2.4" fill="#A1A1AA">SOUND</text>
+      <!-- Export -->
+      <circle cx="991" cy="299" r="37" fill="#0E1714" stroke="#10B981" stroke-opacity="0.6" stroke-width="1.5"/>
+      <text x="991" y="306" fill="#6EE7B7">E</text>
+      <text x="936" y="304" font-family="'Geist Mono', Consolas, monospace" font-size="11" letter-spacing="2.4" fill="#A1A1AA">EXPORT</text>
+    </g>
+
+    <!-- micro labels -->
+    <g font-family="'Geist Mono', Consolas, monospace" font-size="11" letter-spacing="2.4" fill="#52525B">
+      <text x="1196" y="826" text-anchor="middle">ONE SOURCE · SEVEN STUDIOS · ZERO SILOS</text>
+    </g>
+  </g>
+
+  <!-- Edge frame ticks -->
+  <g stroke="#FFFFFF" stroke-opacity="0.18">
+    <path d="M40 64V40H64"/>
+    <path d="M1560 64V40H1536"/>
+    <path d="M40 836V860H64"/>
+  </g>
+</svg>

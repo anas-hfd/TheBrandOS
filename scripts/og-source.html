@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>BrandOS Open Graph image source</title>
+<style>
+  @font-face {
+    font-family: "Geist";
+    src: url("../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Geist Mono";
+    src: url("../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #09090b; }
+  body {
+    font-family: "Geist", "Segoe UI", sans-serif;
+    color: #f4f4f5;
+    position: relative;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 85% at 60% 30%, #000 15%, transparent 80%);
+    mask-image: radial-gradient(ellipse 90% 85% at 60% 30%, #000 15%, transparent 80%);
+  }
+  .glow {
+    position: absolute; width: 640px; height: 640px; right: -150px; top: -260px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.5) 0%, rgba(124,58,237,0.12) 42%, transparent 68%);
+  }
+  .glow-2 {
+    position: absolute; width: 420px; height: 420px; left: -160px; bottom: -240px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(16,185,129,0.18) 0%, transparent 66%);
+  }
+  .frame {
+    position: absolute; inset: 30px; border-radius: 26px;
+    border: 1px solid rgba(255,255,255,0.11);
+    background: linear-gradient(180deg, rgba(17,17,22,0.72), rgba(10,10,13,0.78));
+    overflow: hidden;
+  }
+  .inner { position: absolute; inset: 0; padding: 46px 54px; display: flex; flex-direction: column; }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand svg { width: 40px; height: 40px; }
+  .brand-word { font-size: 23px; font-weight: 640; letter-spacing: -0.03em; }
+  .brand-word span { color: #c4b5fd; font-weight: 500; }
+  .badge {
+    font-family: "Geist Mono", Consolas, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #a7f3d0; border: 1px solid rgba(16,185,129,0.36); background: rgba(16,185,129,0.09);
+    padding: 6px 11px; border-radius: 999px;
+  }
+  .main { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex: 1; }
+  .copy { max-width: 640px; padding-bottom: 10px; }
+  .eyebrow {
+    font-family: "Geist Mono", Consolas, monospace; font-size: 12px; letter-spacing: 0.13em; text-transform: uppercase;
+    color: #a1a1aa; margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
+  }
+  .eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: #a855f7; box-shadow: 0 0 0 4px rgba(168,85,247,0.18); }
+  h1 { font-size: 74px; line-height: 0.96; letter-spacing: -0.05em; font-weight: 640; }
+  h1 em {
+    font-style: normal; display: block;
+    background: linear-gradient(96deg, #ede9fe 0%, #c084fc 45%, #8b5cf6 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { margin-top: 18px; font-size: 19px; line-height: 1.45; color: #a1a1aa; max-width: 46ch; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .chip {
+    font-family: "Geist Mono", Consolas, monospace; font-size: 10.5px; letter-spacing: 0.07em; text-transform: uppercase;
+    color: #d4d4d8; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.035);
+    padding: 7px 11px; border-radius: 8px;
+  }
+  .chip--violet { color: #ddd6fe; border-color: rgba(168,85,247,0.42); background: rgba(124,58,237,0.18); }
+  .orbit { position: relative; width: 330px; height: 330px; flex-shrink: 0; }
+  .orbit svg { width: 100%; height: 100%; overflow: visible; }
+  .footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.09); padding-top: 18px; }
+  .url { font-family: "Geist Mono", Consolas, monospace; font-size: 14px; color: #f4f4f5; letter-spacing: 0.01em; }
+  .url span { color: #a855f7; }
+  .foot-right { font-family: "Geist Mono", Consolas, monospace; font-size: 11px; letter-spacing: 0.11em; text-transform: uppercase; color: #71717a; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="glow"></div>
+  <div class="glow-2"></div>
+  <div class="frame">
+    <div class="inner">
+      <div class="top">
+        <div class="brand">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="8.5" fill="#7C3AED"/>
+            <path d="M1 10.5C1 5.701 4.701 2 9.5 2h13C23.799 2 25.6 4 25 7.5 19.2 5.9 10.4 5.5 1 11.2v-.7Z" fill="#FFFFFF" fill-opacity="0.12"/>
+            <path d="M10.2 8.6h6.9c2.9 0 4.8 1.55 4.8 3.85 0 1.85-1.2 3.05-3.2 3.45 2.65.4 4.2 1.95 4.2 4.15 0 2.85-2.15 4.45-5.55 4.45h-7.15" stroke="#FFFFFF" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10.2" cy="8.6" r="2.35" fill="#FFFFFF"/>
+            <circle cx="10.2" cy="16" r="2.35" fill="#FFFFFF"/>
+            <circle cx="10.2" cy="24.2" r="2.35" fill="#FFFFFF"/>
+          </svg>
+          <span class="brand-word">BrandOS<span>.tech</span></span>
+        </div>
+        <span class="badge">Alpha · Windows desktop</span>
+      </div>
+
+      <div class="main">
+        <div class="copy">
+          <p class="eyebrow"><i></i> Local-first brand operating system</p>
+          <h1>A brand is a <em>system.</em></h1>
+          <p class="sub">Not a folder of disconnected files. Seven connected studios, one shared Brand Universe.</p>
+          <div class="chips">
+            <span class="chip chip--violet">Rust + Tauri + React</span>
+            <span class="chip">Canvas · Motion · Sound · Packaging · Web · Iconography · Export</span>
+            <span class="chip">Interactive demo</span>
+          </div>
+        </div>
+
+        <div class="orbit" aria-hidden="true">
+          <svg viewBox="0 0 330 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="165" cy="165" r="150" stroke="#FFFFFF" stroke-opacity="0.1" stroke-dasharray="2 8"/>
+            <circle cx="165" cy="165" r="102" stroke="#A855F7" stroke-opacity="0.26"/>
+            <g stroke="#A855F7" stroke-opacity="0.5" stroke-width="1.2">
+              <line x1="165" y1="165" x2="165" y2="34"/>
+              <line x1="165" y1="165" x2="276" y2="79"/>
+              <line x1="165" y1="165" x2="298" y2="196"/>
+              <line x1="165" y1="165" x2="230" y2="289"/>
+              <line x1="165" y1="165" x2="100" y2="289"/>
+              <line x1="165" y1="165" x2="32" y2="196"/>
+              <line x1="165" y1="165" x2="54" y2="79"/>
+            </g>
+            <g fill="#14131B">
+              <circle cx="165" cy="34" r="21" stroke="#A855F7" stroke-opacity="0.7" stroke-width="1.4"/>
+              <circle cx="276" cy="79" r="21" stroke="#A855F7" stroke-opacity="0.7" stroke-width="1.4"/>
+              <circle cx="298" cy="196" r="21" stroke="#A855F7" stroke-opacity="0.7" stroke-width="1.4"/>
+              <circle cx="230" cy="289" r="21" stroke="#A855F7" stroke-opacity="0.7" stroke-width="1.4"/>
+              <circle cx="100" cy="289" r="21" stroke="#A855F7" stroke-opacity="0.7" stroke-width="1.4"/>
+              <circle cx="32" cy="196" r="21" stroke="#A855F7" stroke-opacity="0.7" stroke-width="1.4"/>
+              <circle cx="54" cy="79" r="21" stroke="#10B981" stroke-opacity="0.65" stroke-width="1.4"/>
+            </g>
+            <g font-family="'Geist Mono', Consolas, monospace" font-size="11" font-weight="600" fill="#F4F4F5" text-anchor="middle">
+              <text x="165" y="38.5">C</text>
+              <text x="276" y="83.5">M</text>
+              <text x="298" y="200.5">P</text>
+              <text x="230" y="293.5">W</text>
+              <text x="100" y="293.5">I</text>
+              <text x="32" y="200.5">S</text>
+              <text x="54" y="83.5" fill="#6EE7B7">E</text>
+            </g>
+            <circle cx="165" cy="165" r="58" fill="#7C3AED" fill-opacity="0.14"/>
+            <rect x="113" y="113" width="104" height="104" rx="28" fill="#111117" stroke="#A855F7" stroke-opacity="0.75" stroke-width="1.5"/>
+            <rect x="131" y="131" width="68" height="68" rx="19" fill="#7C3AED"/>
+            <g stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M152 149h14c6.4 0 10.6 3.5 10.6 8.5 0 4.2-2.8 6.7-7 7.6 5.8.8 9.1 4.2 9.1 9.1 0 6.3-4.7 9.8-12.1 9.8h-14.6"/>
+            </g>
+            <g fill="#FFFFFF">
+              <circle cx="152" cy="149" r="5.2"/>
+              <circle cx="152" cy="165" r="5.2"/>
+              <circle cx="152" cy="183.4" r="5.2"/>
+            </g>
+            <g font-family="'Geist Mono', Consolas, monospace" font-size="9.5" letter-spacing="2.2" fill="#A1A1AA" text-anchor="middle">
+              <text x="165" y="246">BRAND UNIVERSE</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span class="url">theBrandOS<span>.tech</span></span>
+        <span class="foot-right">Live handover demo · Windows Alpha · .tech No Excuses Fund</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
