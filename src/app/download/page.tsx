@@ -74,7 +74,7 @@ export default async function DownloadPage() {
             </p>
             <div className="page-hero-meta mono">
               <span>Windows 10 / 11 · 64-bit</span>
-              <span>EXE + portable ZIP + .brandos sample</span>
+              <span>Setup EXE + portable EXE + .brandos sample</span>
               <span>SHA-256 published per artifact</span>
             </div>
           </div>
@@ -154,8 +154,8 @@ export default async function DownloadPage() {
                 </div>
                 <h2>The Windows Pre-Alpha package is being staged for this server.</h2>
                 <p className="release-card-copy">
-                  The public product site and the live handover portal are online now. The
-                  installer, portable archive and sample project are in final packaging; the
+                  The public product site and the concept demo are online now. The setup
+                  installer, portable executable and sample project are in final packaging; the
                   download buttons, exact file sizes and SHA-256 hashes appear on this page the
                   moment each artifact is published.
                 </p>
@@ -172,7 +172,7 @@ export default async function DownloadPage() {
                   <li className="is-current">
                     <span className="mono">01</span>
                     <strong>Final packaging</strong>
-                    <span>Installer, portable archive and sample project</span>
+                    <span>Setup installer, portable executable and sample project</span>
                   </li>
                   <li>
                     <span className="mono">02</span>
