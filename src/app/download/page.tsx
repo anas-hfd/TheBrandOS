@@ -23,6 +23,21 @@ export const metadata: Metadata = {
   description:
     "Download BrandOS Desktop Pre-Alpha Prototype for Windows 10/11 — installer, portable archive, the Vela sample .brandos project and SHA-256 verification.",
   alternates: { canonical: "/download" },
+  openGraph: {
+    type: "website",
+    title: "Download BrandOS Desktop Pre-Alpha Prototype (Windows)",
+    description:
+      "Windows 10/11 64-bit installer, portable archive, the Vela sample .brandos project and SHA-256 verification.",
+    url: "/download",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Download BrandOS Pre-Alpha Prototype" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Download BrandOS Desktop Pre-Alpha Prototype (Windows)",
+    description:
+      "Windows 10/11 64-bit installer, portable archive, the Vela sample .brandos project and SHA-256 verification.",
+    images: ["/og-image.png"],
+  },
 };
 
 function artifactIcon(artifact: PublicArtifact) {

@@ -49,9 +49,9 @@ export default async function HomePage() {
   const introFilm = await resolveMediaSource("/media/intro-film.mp4", "INTRO_FILM_URL");
   const productDemo = await resolveMediaSource("/media/product-demo.mp4", "PRODUCT_DEMO_URL");
 
-  const jsonLd: Record<string, unknown> = {
-    "@context": "https://schema.org",
+  const softwareApp: Record<string, unknown> = {
     "@type": "SoftwareApplication",
+    "@id": `${siteConfig.url}/#software`,
     name: "BrandOS",
     applicationCategory: "DesignApplication",
     applicationSubCategory: "Brand operating system",
@@ -59,10 +59,13 @@ export default async function HomePage() {
     softwareVersion: release.version,
     description: siteConfig.description,
     url: siteConfig.url,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
     author: {
-      "@type": "Organization",
-      name: siteConfig.legalName,
-      url: siteConfig.url,
+      "@id": `${siteConfig.url}/#organization`,
     },
     featureList: [
       "Local-first desktop core built with Rust, Tauri and React",
@@ -73,8 +76,33 @@ export default async function HomePage() {
     ],
   };
   if (release.available) {
-    jsonLd.downloadUrl = `${siteConfig.url}/download`;
+    softwareApp.downloadUrl = `${siteConfig.url}/download`;
   }
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${siteConfig.url}/#organization`,
+        name: siteConfig.legalName,
+        url: siteConfig.url,
+        email: siteConfig.email,
+        logo: `${siteConfig.url}/brandos-mark.svg`,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteConfig.url}/#website`,
+        name: siteConfig.name,
+        alternateName: siteConfig.domain,
+        url: siteConfig.url,
+        publisher: {
+          "@id": `${siteConfig.url}/#organization`,
+        },
+      },
+      softwareApp,
+    ],
+  };
 
   return (
     <>

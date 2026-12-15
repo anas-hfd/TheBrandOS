@@ -13,6 +13,21 @@ export const metadata: Metadata = {
   description:
     "BrandOS shipping proof: the chronological milestone log from Canonical Asset Resolution and Brand Universe through Packaging, Hybrid Motion, Sound Sync and Universal Handover.",
   alternates: { canonical: "/changelog" },
+  openGraph: {
+    type: "website",
+    title: "BrandOS Changelog — Milestone Shipping Proof",
+    description:
+      "Chronological engineering milestones from Canonical Asset Resolution and Brand Universe to Motion V2, Sound Sync and Universal Handover.",
+    url: "/changelog",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "BrandOS Changelog" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BrandOS Changelog — Milestone Shipping Proof",
+    description:
+      "Chronological engineering milestones from Canonical Asset Resolution and Brand Universe to Motion V2, Sound Sync and Universal Handover.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default async function ChangelogPage() {

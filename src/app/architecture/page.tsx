@@ -20,8 +20,23 @@ import "@/styles/pages.css";
 export const metadata: Metadata = {
   title: "Engineering Architecture",
   description:
-    "Inside BrandOS: a local-first Rust domain core, durable .brandos container, canonical dependency graph, bi-directional interoperability, shared 3D and vector-first compositor, and the AI orchestration blueprint.",
+    "Inside BrandOS: a local-first Rust domain core, durable .brandos container, canonical dependency graph, bi-directional interoperability, shared 3D and vector-first compositor, and the BYO-AI orchestration blueprint.",
   alternates: { canonical: "/architecture" },
+  openGraph: {
+    type: "website",
+    title: "BrandOS Engineering Architecture — Rust Core, Graph & BYO-AI",
+    description:
+      "Local-first Rust domain core, durable .brandos container, canonical dependency graph, shared 3D engine and model-agnostic AI orchestration.",
+    url: "/architecture",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "BrandOS Engineering Architecture" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BrandOS Engineering Architecture — Rust Core, Graph & BYO-AI",
+    description:
+      "Local-first Rust domain core, durable .brandos container, canonical dependency graph, shared 3D engine and model-agnostic AI orchestration.",
+    images: ["/og-image.png"],
+  },
 };
 
 const stackLayers = [

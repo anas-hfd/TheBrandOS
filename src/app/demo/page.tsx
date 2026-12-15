@@ -8,23 +8,31 @@ import { getReleaseMeta } from "@/lib/release";
 import "@/styles/demo.css";
 
 export const metadata: Metadata = {
-  title: "Live Handover Portal Demo",
+  title: "Concept Demo",
   description:
-    "Inspect a real BrandOS handover in your browser: Vela sample brand assets, playable motion and sound, branded OS folders and an interactive dependency graph. No install or login.",
+    "Inspect a BrandOS concept demo in your browser: Vela sample brand assets, playable motion and sound, native branded OS folders and an interactive dependency graph. No install or login.",
   alternates: { canonical: "/demo" },
   openGraph: {
-    title: "BrandOS Live Handover Portal — interactive demo",
+    type: "website",
+    title: "BrandOS Concept Demo — Interactive Portal & Dependency Graph",
     description:
-      "Trace a complete brand handover in your browser: vector assets, motion and sound on one timebase, branded folders and a live dependency graph.",
+      "Trace a complete brand workflow in your browser: vector assets, motion and sound on one timebase, branded folders and a live dependency graph.",
     url: "/demo",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "BrandOS Live Handover Portal demo",
+        alt: "BrandOS Concept Demo",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BrandOS Concept Demo — Interactive Portal & Dependency Graph",
+    description:
+      "Trace a complete brand workflow in your browser: vector assets, motion and sound on one timebase, branded folders and a live dependency graph.",
+    images: ["/og-image.png"],
   },
 };
 
