@@ -60,7 +60,7 @@ export function FounderSection({ version, channel }: FounderSectionProps) {
                   Download Windows Pre-Alpha
                 </Link>
                 <Link href="/demo" className="btn btn--outline">
-                  Open live handover demo
+                  Open concept demo
                   <ArrowUpRight size={16} aria-hidden />
                 </Link>
                 <a href={`mailto:${siteConfig.email}`} className="final-cta-mail">

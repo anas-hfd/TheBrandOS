@@ -153,7 +153,7 @@ export default async function ChangelogPage() {
               </p>
               <div className="changelog-aside-actions">
                 <Link href="/demo" className="btn btn--outline btn--sm">
-                  Open live demo
+                  Open concept demo
                   <ArrowUpRight size={15} aria-hidden />
                 </Link>
                 <Link href="/#status" className="text-link">

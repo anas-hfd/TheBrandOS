@@ -598,7 +598,7 @@ export default function ArchitecturePage() {
           </div>
           <div className="final-strip-actions">
             <Link href="/demo" className="btn btn--primary btn--lg">
-              Open live handover portal
+              Open concept demo
               <ArrowUpRight size={17} aria-hidden />
             </Link>
             <Link href="/download" className="btn btn--outline btn--lg">

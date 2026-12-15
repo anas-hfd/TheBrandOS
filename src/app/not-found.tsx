@@ -30,7 +30,7 @@ export default function NotFound() {
             Back to the home page
           </Link>
           <Link href="/demo" className="btn btn--outline">
-            Open live handover portal
+            Open concept demo
             <ArrowUpRight size={16} aria-hidden />
           </Link>
         </div>

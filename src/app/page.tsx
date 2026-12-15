@@ -120,7 +120,7 @@ export default async function HomePage() {
                 Download Windows Pre-Alpha
               </Link>
               <Link href="/demo" className="btn btn--outline btn--lg">
-                Open live handover portal
+                Open concept demo
                 <ArrowUpRight size={17} aria-hidden />
               </Link>
             </div>
@@ -233,7 +233,7 @@ export default async function HomePage() {
             unavailableLabel="In final cut"
             pendingTitle="The 60-second intro film is in final cut."
             pendingCopy="It sets up the fragmentation problem and the BrandOS thesis in one minute. While the film is being finished, the live Vela handover is open and fully interactive."
-            pendingCta={{ label: "Open the live handover portal", href: "/demo" }}
+            pendingCta={{ label: "Open concept demo", href: "/demo" }}
             caption="Concept film · 60 seconds · 1080p. The film is conceptual; product proof lives in the live handover demo and the desktop capture below."
           />
         </div>
@@ -273,7 +273,7 @@ export default async function HomePage() {
               output.
             </p>
             <Link href="/demo" className="text-link">
-              Open the live handover demo
+              Open concept demo
               <ArrowUpRight size={15} aria-hidden />
             </Link>
           </div>
@@ -314,7 +314,7 @@ export default async function HomePage() {
             unavailableLabel="In final capture"
             pendingTitle="The 90-second desktop walkthrough is in final capture."
             pendingCopy="It records one real project moving through the verified Pre-Alpha studios — Canvas, Motion, Sound, native branded folders, batch export, Web, the graph and the exported portal. For now, the live Vela handover lets you inspect the same output in your browser."
-            pendingCta={{ label: "Explore the live handover portal", href: "/demo" }}
+            pendingCta={{ label: "Open concept demo", href: "/demo" }}
             chapters={productChapters}
             caption="Unedited desktop capture · 90 seconds · 1080p MP4. Only workflows verified in the Windows Pre-Alpha Prototype appear in this film."
           />

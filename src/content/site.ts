@@ -26,7 +26,7 @@ export const navLinks: NavLink[] = [
   { label: "Studios", href: "/#studios" },
   { label: "AI Vision", href: "/#ai-vision" },
   { label: "Architecture", href: "/architecture" },
-  { label: "Live Demo", href: "/demo", live: true },
+  { label: "Concept Demo", href: "/demo", live: true },
   { label: "Changelog", href: "/changelog" },
 ];
 
@@ -35,7 +35,7 @@ export const footerColumns = [
     title: "Product",
     links: [
       { label: "Download Pre-Alpha", href: "/download" },
-      { label: "Live Handover Portal", href: "/demo" },
+      { label: "Concept Demo", href: "/demo" },
       { label: "Engineering Architecture", href: "/architecture" },
       { label: "Changelog", href: "/changelog" },
     ],

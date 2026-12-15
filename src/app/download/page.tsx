@@ -73,7 +73,7 @@ export default async function DownloadPage() {
               download.
             </p>
             <Link href="/demo" className="text-link">
-              No Windows machine? Open the live handover demo
+              No Windows machine? Open the concept demo
               <ArrowUpRight size={15} aria-hidden />
             </Link>
           </aside>
@@ -147,7 +147,7 @@ export default async function DownloadPage() {
                     Get notified when it lands
                   </Link>
                   <Link href="/demo" className="btn btn--outline btn--lg">
-                    Open the live handover portal
+                    Open concept demo
                     <ArrowUpRight size={16} aria-hidden />
                   </Link>
                 </div>
@@ -386,7 +386,7 @@ export default async function DownloadPage() {
                 include your Windows version.
               </p>
               <Link href="/demo" className="btn btn--outline btn--sm">
-                Open live handover portal
+                Open concept demo
                 <ArrowUpRight size={15} aria-hidden />
               </Link>
             </div>

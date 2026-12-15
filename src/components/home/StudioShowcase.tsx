@@ -468,7 +468,7 @@ export function StudioShowcase() {
             <div className="studio-panel-foot">
               <span className="mono">{active.feeds}</span>
               <Link href="/demo" className="text-link">
-                Inspect the live output
+                Open concept demo
                 <ArrowUpRight size={15} aria-hidden />
               </Link>
             </div>

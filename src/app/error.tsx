@@ -44,7 +44,7 @@ export default function GlobalError({
             Back to home
           </Link>
           <Link href="/demo" className="btn btn--ghost">
-            Live demo
+            Concept demo
             <ArrowUpRight size={16} aria-hidden />
           </Link>
         </div>

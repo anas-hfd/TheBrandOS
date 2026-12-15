@@ -206,7 +206,7 @@ export function WorkflowBand() {
             </span>
           </div>
           <Link href="/demo" className="btn btn--outline btn--sm">
-            Open the live handover portal
+            Open concept demo
             <ArrowUpRight size={15} aria-hidden />
           </Link>
         </div>

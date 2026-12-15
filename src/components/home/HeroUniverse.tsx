@@ -144,7 +144,7 @@ export function HeroUniverse() {
           <div className="universe-inspector-foot">
             <span className="mono">{active.feeds}</span>
             <Link href="/demo" className="text-link text-link--sm">
-              {activeId === "universe" ? "Open live handover" : "See it in the demo"}
+              {activeId === "universe" ? "Open concept demo" : "See it in the concept demo"}
               <ArrowUpRight size={14} aria-hidden />
             </Link>
           </div>
