@@ -131,9 +131,9 @@
 
   <!-- Status chip -->
   <g>
-    <rect x="1012" y="742" width="278" height="34" rx="17" fill="#0E1714" stroke="#10B981" stroke-opacity="0.4"/>
-    <circle cx="1034" cy="759" r="4" fill="#10B981"/>
-    <text x="1048" y="763" font-family="'Geist Mono', Consolas, monospace" font-size="11.5" letter-spacing="2.4" fill="#6EE7B7">VERIFIED ALPHA WORKFLOWS ONLY</text>
+    <rect x="1002" y="742" width="288" height="34" rx="17" fill="#0E1714" stroke="#10B981" stroke-opacity="0.4"/>
+    <circle cx="1024" cy="759" r="4" fill="#10B981"/>
+    <text x="1038" y="763" font-family="'Geist Mono', Consolas, monospace" font-size="11.5" letter-spacing="2.2" fill="#6EE7B7">PRE-ALPHA PROTOTYPE WORKFLOWS</text>
   </g>
 
   <!-- Edge frame ticks -->

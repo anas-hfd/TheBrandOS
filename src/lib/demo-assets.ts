@@ -141,7 +141,7 @@ function handoverManifestJson(servedAt: string): string {
         meta: file.meta,
         href: `/api/demo/assets/${file.slug}`,
       })),
-      note: "Vela is a fictional demo brand. Motion, sound, folder and graph previews are recreated natively in the browser for this live handover demo.",
+      note: "Vela is a fictional demo brand. Motion, sound, folder and graph previews are recreated natively in the browser for this concept demo.",
     },
     null,
     2,

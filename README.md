@@ -5,10 +5,10 @@ The public product home for **BrandOS**, the local-first brand operating system 
 It is a descriptive product site with a real download link, not a web clone of the desktop app:
 
 - a product home that explains the seven studios, the Brand Universe, the honest build status and the AI/voice roadmap;
-- a **Download** page that serves the Windows Alpha, portable ZIP and sample `.brandos` project directly from this server, with SHA-256 computed from the actual files;
-- **two video slots** (intro film + product demonstration) that auto-activate when the real MP4s are placed in `public/media/`;
+- a **Download** page that serves the Windows Pre-Alpha Prototype setup installer, portable executable and sample `.brandos` project metadata with SHA-256 verification and GitHub Release delivery;
+- **two video slots** (intro film + product demonstration) supporting Mux playback IDs (`MUX_INTRO_PLAYBACK_ID`, `MUX_PRODUCT_PLAYBACK_ID`) or local MP4s in `public/media/`;
 - an **Architecture** deep dive, **Changelog**, Privacy, Terms and Security pages;
-- a live, browser-native **Handover Demo** (`/demo`) that reproduces the exported HTML Client Delivery Portal for a fictional sample brand, Vela — so reviewers on any OS can inspect the output without installing Windows.
+- a browser-native **Concept Demo** (`/demo`) that reproduces the exported HTML Client Delivery Portal for a fictional sample brand, Vela — so reviewers on any OS can inspect the output without installing Windows.
 
 No fake screenshots, customers, metrics, testimonials, dates or checksums are used anywhere. AI and voice capabilities are labelled **Roadmap / Next Milestone**, never as shipped features.
 
@@ -51,8 +51,8 @@ Useful scripts:
 | Route | What it is |
 | --- | --- |
 | `/` | Product home: interactive Brand Universe map, two film slots, problem/why, studio tabs, AI roadmap, architecture, live status table, founder & signup |
-| `/download` | Real download page. Shows the Alpha package once artifacts are registered; until then it honestly shows “Package being staged” |
-| `/demo` | Live interactive handover portal for the fictional Vela sample brand (assets, motion & sound, folder icons, dependency graph, handover package) |
+| `/download` | Real download page. Serves the Windows Pre-Alpha setup and portable executables once registered; pending artifacts stay clearly marked until published |
+| `/demo` | Concept demo: interactive handover portal for the fictional Vela sample brand (assets, motion & sound, folder icons, dependency graph, handover package) |
 | `/architecture` | Engineering deep dive: layers, `.brandos` container model, asset resolution, shared capabilities, interop loop, IDE blueprint, AI blueprint, security |
 | `/changelog` | Milestone log ordered by build sequence (no invented dates) |
 | `/privacy`, `/terms`, `/security` | Real policy, terms and security/disclosure pages |
@@ -110,21 +110,21 @@ data/                  Runtime SQLite database (gitignored, created on first wri
 
 ---
 
-## 4. Publishing the real Windows Alpha (makes `/download` go live)
+## 4. Publishing the Windows Pre-Alpha Prototype (`/download`)
 
-`releases/manifest.json` already defines the three artifacts:
+`releases/manifest.json` defines the release artifacts:
 
-| Artifact id | Expected file | Notes |
+| Artifact id | Filename | Notes |
 | --- | --- | --- |
-| `windows-installer` | `BrandOS_0.1.0-alpha_x64-setup.exe` | Recommended download |
-| `windows-portable` | `BrandOS_0.1.0-alpha_x64-portable.zip` | No-install archive |
+| `windows-installer` | `BrandOS_0.1.0_x64-setup.exe` | Recommended setup installer |
+| `windows-portable` | `BrandOS_0.1.0-pre-alpha_x64-portable.exe` | Portable executable |
 | `sample-project` | `BrandOS_Sample.brandos` | Vela sample project |
 
-Register each real file with:
+Register or update an artifact with:
 
 ```powershell
-npm run release:add -- windows-installer "C:\builds\BrandOS_0.1.0-alpha_x64-setup.exe" --signed false
-npm run release:add -- windows-portable "C:\builds\BrandOS_0.1.0-alpha_x64-portable.zip"
+npm run release:add -- windows-installer "C:\builds\BrandOS_0.1.0_x64-setup.exe" --url "https://github.com/anas-hfd/TheBrandOS/releases/tag/v0.1.0-pre-alpha" --no-copy
+npm run release:add -- windows-portable "C:\builds\BrandOS_0.1.0-pre-alpha_x64-portable.exe" --url "https://github.com/anas-hfd/TheBrandOS/releases/tag/v0.1.0-pre-alpha" --no-copy
 npm run release:add -- sample-project "C:\builds\BrandOS_Sample.brandos"
 ```
 
@@ -177,46 +177,9 @@ Copy `.env.example` to `.env.local` (or `.env` for Docker Compose):
 
 ---
 
-## 8. Deployment
+## 8. Deployment (Cloudflare Workers + GitHub)
 
-### Option A — Docker Compose (recommended)
-
-```bash
-# 1. Create .env next to docker-compose.yml
-#    APP_SECRET=<output of: openssl rand -hex 32>
-#    SITE_URL=https://theBrandOS.tech
-#    NEXT_PUBLIC_SITE_URL=https://theBrandOS.tech
-
-# 2. Register the real Alpha artifacts on the host first
-npm run release:add -- windows-installer /path/to/BrandOS_0.1.0-alpha_x64-setup.exe
-
-# 3. Build and start
-docker compose up -d --build
-docker compose ps          # healthcheck should report healthy
-```
-
-The compose file mounts `./data` (persistent SQLite) and `./releases` (read-only release artifacts), sets `HOSTNAME=0.0.0.0`, `PORT=3000`, `BRANDOS_DATA_DIR=/app/data`, `TRUST_PROXY=1`, and passes `APP_SECRET` from `.env`. The image is a multi-stage Node 24 slim build running as a non-root user; `.next/standalone` is fully self-contained (static assets and `public/` copied in by `postbuild`). Only rebuild the image when code, `public/` or the manifest schema changes; adding release files is picked up live from the mounted `releases/` directory.
-
-### Option B — Node standalone on a VPS
-
-```bash
-npm ci
-npm run build
-APP_SECRET="$(openssl rand -hex 32)" \
-SITE_URL="https://theBrandOS.tech" \
-NEXT_PUBLIC_SITE_URL="https://theBrandOS.tech" \
-TRUST_PROXY=1 HOSTNAME=127.0.0.1 PORT=3000 \
-node .next/standalone/server.js
-```
-
-Put Caddy, nginx or a load balancer in front for TLS and forward `Host`, `X-Forwarded-Proto`, `X-Forwarded-Host` and `X-Forwarded-For`. Example Caddyfile:
-
-```
-theBrandOS.tech, www.theBrandOS.tech {
-    encode zstd gzip
-    reverse_proxy 127.0.0.1:3000
-}
-```
+The site builds for Cloudflare Workers via `@opennextjs/cloudflare` (`npm run cf:build`) and deploys automatically on push via GitHub integration (`npx wrangler deploy`), backed by Cloudflare D1 (`DB` binding in `wrangler.jsonc`). Local standalone Node execution (`npm run build && npm run start`) is also supported for local verification.
 
 ### DNS, TLS and the grant rules
 
@@ -240,35 +203,27 @@ The smoke test fails on redirects of the main routes, missing CSP, missing secur
 
 ---
 
-## 9. What the founder still needs to supply
+## 9. Remaining founder items
 
-The website is complete and runs, but it cannot honestly claim these until the real assets exist:
-
-1. **Real Windows Alpha build** (installer, optional portable ZIP) → register with `npm run release:add` so `/download` switches from staging to live.
-2. **Real sample project** (`BrandOS_Sample.brandos`) → register as `sample-project`.
-3. **Real intro film and product demo MP4s** → place at `public/media/intro-film.mp4` and `public/media/product-demo.mp4` (and rebuild so they are copied into the standalone output / Docker image).
-4. **Real dates and commit URLs for the changelog** → fill `date` and `commitUrl` fields in `src/content/changelog.ts` from the development history; the page currently shows the build sequence and real tags only.
-5. **Deployment + DNS** at `theBrandOS.tech` with HTTPS, `SITE_URL`, `APP_SECRET` and `TRUST_PROXY=1`, then a green `npm run smoke` against the public URL.
-6. **Confirm code-signing status** of the installer and set `--signed true|false` accordingly, and make sure the download page copy matches reality.
-7. **Verify the founder description and contact details** on `/` and in the legal pages.
+1. **Real sample project** (`BrandOS_Sample.brandos`) → register as `sample-project`.
+2. **Product demo walkthrough video** → set `MUX_PRODUCT_PLAYBACK_ID` (or add `public/media/product-demo.mp4`) when ready.
+3. **Real dates and commit URLs for the changelog** → fill `date` and `commitUrl` fields in `src/content/changelog.ts` from the development history; the page currently shows the build sequence and real tags only.
+4. **Confirm code-signing status** once a Windows Authenticode certificate is applied (`--signed true`) and keep `releases/manifest.json` updated.
 
 ---
 
 ## 10. Grant compliance checklist (.tech No Excuses Fund)
 
-- [x] Public product home on a `.tech` domain (once DNS is pointed at the deployment)
-- [x] Full-stack build with real server routes and persistence — not a standalone landing page
-- [x] Clear download path for the working Windows Alpha build (goes live automatically when files are registered)
-- [x] Real interactive output anyone can inspect without installing: the Vela handover portal at `/demo`
-- [x] Honest status labelling: **Live in Alpha** vs **In Active Sprint** vs **Next Milestone / Roadmap**
+- [x] Public product home on a `.tech` domain (`https://theBrandOS.tech`)
+- [x] Full-stack build with real server routes and persistence (Cloudflare D1 / SQLite) — not a standalone landing page
+- [x] Clear download path for the working Windows Pre-Alpha Prototype (`BrandOS_0.1.0_x64-setup.exe` + `BrandOS_0.1.0-pre-alpha_x64-portable.exe`)
+- [x] Interactive concept demo anyone can inspect without installing (`/demo`)
+- [x] Honest status labelling: **Pre-Alpha Prototype · Active Development** vs **In Active Sprint** vs **Next Milestone / Roadmap**
 - [x] AI / voice features clearly marked roadmap, with rights-and-consent note
-- [x] Two video placeholders for the introductory film and product demonstration
 - [x] Trust pages: Privacy, Terms, Security, responsible disclosure, `security.txt`
 - [x] Security headers, CSP nonce, origin checks, validation, rate limiting, allowlisted downloads
-- [ ] Real Windows Alpha binary registered in `releases/` (founder asset)
 - [ ] Real sample `.brandos` project registered (founder asset)
-- [ ] Final two MP4 films added to `public/media/` (founder asset)
+- [ ] Desktop walkthrough film added (`MUX_PRODUCT_PLAYBACK_ID` or `public/media/product-demo.mp4`)
 - [ ] Real changelog dates / commit links filled in (founder data)
-- [ ] Deployed to `https://theBrandOS.tech` with HTTPS and a passing production smoke test
 
 Legal entity: **Fullstack Brand LLC** · Contact: **contact@fullstackbrand.co** · Domain: **theBrandOS.tech**

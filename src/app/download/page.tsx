@@ -52,7 +52,7 @@ export default async function DownloadPage() {
     release.artifacts.find((artifact) => artifact.id === release.recommendedArtifactId) ?? null;
   const releasedLabel = formatDate(release.releasedAt);
   const primaryCommandFile =
-    recommended?.filename ?? "BrandOS_0.1.0-pre-alpha_x64-setup.exe";
+    recommended?.filename ?? "BrandOS_0.1.0_x64-setup.exe";
   const hashCommand = `Get-FileHash .\\${primaryCommandFile} -Algorithm SHA256 | Format-List`;
 
   return (
@@ -235,7 +235,7 @@ export default async function DownloadPage() {
                           download
                         >
                           <ArrowDownToLine size={15} aria-hidden />
-                          Download
+                          Download {artifact.filename}
                         </a>
                       ) : (
                         <span className="artifact-pending mono">
@@ -313,7 +313,7 @@ export default async function DownloadPage() {
                   <li>
                     <span className="mono">05</span>
                     Explore Canvas, Motion, Sound, Packaging, Iconography, Web and Export — then
-                    compare the output with the live demo.
+                    compare the output with the concept demo.
                   </li>
                 </ol>
               </article>

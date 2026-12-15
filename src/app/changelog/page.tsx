@@ -65,7 +65,7 @@ export default async function ChangelogPage() {
               {release.channel} · {formatVersionLabel(release.version)}
             </h2>
             <p>
-              The public site, the interactive handover demo and the desktop Pre-Alpha Prototype
+              The public site, the concept demo and the desktop Pre-Alpha Prototype
               ship on one story. BrandOS is in active early development; the log below is the path
               that got here.
             </p>
@@ -164,7 +164,7 @@ export default async function ChangelogPage() {
               <h2>Don&apos;t take the log&apos;s word for it.</h2>
               <p>
                 Every shipped item is either in the Windows Pre-Alpha Prototype or on display in the
-                live handover portal. The roadmap items stay in the amber column.
+                concept demo. The roadmap items stay in the amber column.
               </p>
               <div className="changelog-aside-actions">
                 <Link href="/demo" className="btn btn--outline btn--sm">

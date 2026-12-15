@@ -21,7 +21,7 @@ export default function NotFound() {
           Nothing linked here. <span className="title-em">Yet.</span>
         </h1>
         <p className="error-copy">
-          The page you were looking for does not exist or has moved. The live handover portal and
+          The page you were looking for does not exist or has moved. The concept demo and
           the Windows Pre-Alpha Prototype are still one click away.
         </p>
         <div className="error-actions">

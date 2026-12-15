@@ -96,7 +96,7 @@ export default function SecurityPage() {
                   <span>
                     <strong>Validated input:</strong> requests are parsed against a strict schema
                     (email format and length, fixed role allowlist, explicit consent) and written
-                    using parameterized SQLite statements.
+                    using parameterized Cloudflare D1 / SQLite statements.
                   </span>
                 </li>
                 <li>

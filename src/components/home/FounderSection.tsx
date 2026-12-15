@@ -51,7 +51,7 @@ export function FounderSection({ version, channel }: FounderSectionProps) {
                 <h3>Test the real desktop build today.</h3>
                 <p>
                   Windows {channel} · {formatVersionLabel(version)}. No account, no gate — then
-                  inspect the live handover output in your browser.
+                  inspect the concept demo output in your browser.
                 </p>
               </div>
               <div className="final-cta-actions">

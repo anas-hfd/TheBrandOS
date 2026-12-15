@@ -486,7 +486,7 @@ export function StudioShowcase() {
           <div className="studio-blueprint">
             <div className="studio-blueprint-bar mono">
               <span>Capability blueprint</span>
-              <span>Not a screenshot · live build at /demo</span>
+              <span>Not a screenshot · concept demo at /demo</span>
             </div>
             <StudioBlueprint studio={active.id} />
           </div>

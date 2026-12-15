@@ -562,7 +562,7 @@ export default function ArchitecturePage() {
               </span>
               <h3>Traceable export paths</h3>
               <p>
-                Export and the live demo asset routes are allowlisted. Nothing resolves from
+                Export and the concept demo asset routes are allowlisted. Nothing resolves from
                 user-supplied filesystem paths, and every derivative keeps its provenance.
               </p>
             </article>

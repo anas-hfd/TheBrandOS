@@ -135,7 +135,7 @@ export default function PrivacyPage() {
               <p>
                 The site is served over HTTPS with strict security headers and a nonce-based
                 Content Security Policy. Signup submissions are validated, origin-checked and
-                rate-limited, and stored in an access-controlled SQLite database. Network
+                rate-limited, and stored in an access-controlled Cloudflare D1 (SQLite) database. Network
                 identifiers used for rate limiting are keyed hashes, not raw addresses. Read more
                 on the <Link href="/security">security page</Link>.
               </p>

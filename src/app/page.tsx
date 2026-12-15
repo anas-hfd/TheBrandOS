@@ -271,7 +271,7 @@ export default async function HomePage() {
             pendingTitle="The 60-second intro film is in final cut."
             pendingCopy="It sets up the fragmentation problem and the BrandOS thesis in one minute. While the film is being finished, the live Vela handover is open and fully interactive."
             pendingCta={{ label: "Open concept demo", href: "/demo" }}
-            caption="Concept film · 60 seconds · 1080p. The film is conceptual; product proof lives in the live handover demo and the desktop capture below."
+            caption="Concept film · 60 seconds · 1080p. The film is conceptual; product proof lives in the concept demo and the desktop capture below."
           />
         </div>
       </section>
