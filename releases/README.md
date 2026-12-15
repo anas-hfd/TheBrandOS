@@ -11,8 +11,8 @@ Cloudflare R2 (`RELEASES_BUCKET`), or hosted on GitHub Releases (`BRANDOS_RELEAS
    computes its byte size and SHA-256 hash, and updates `manifest.json`):
 
 ```powershell
-npm run release:add -- windows-installer "C:\builds\BrandOS_0.1.0-pre-alpha_x64-setup.exe"
-npm run release:add -- windows-portable "C:\builds\BrandOS_0.1.0-pre-alpha_x64-portable.zip"
+npm run release:add -- windows-installer "C:\builds\BrandOS_0.1.0-pre-alpha_x64-setup.exe" --url "https://github.com/anas-hfd/TheBrandOS/releases/tag/v0.1.0-pre-alpha" --no-copy
+npm run release:add -- windows-portable "C:\builds\BrandOS_0.1.0-pre-alpha_x64-portable.exe" --url "https://github.com/anas-hfd/TheBrandOS/releases/tag/v0.1.0-pre-alpha" --no-copy
 npm run release:add -- sample-project "C:\builds\BrandOS_Sample.brandos"
 ```
 

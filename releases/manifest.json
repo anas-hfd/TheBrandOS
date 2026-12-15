@@ -28,15 +28,15 @@
       "id": "windows-installer",
       "label": "Windows Pre-Alpha setup installer",
       "description": "Recommended for most people. Installs BrandOS Desktop Pre-Alpha for the current Windows user.",
-      "filename": "BrandOS_0.1.0_x64-setup.exe",
-      "file": "BrandOS_0.1.0_x64-setup.exe",
+      "filename": "BrandOS_0.1.0-pre-alpha_x64-setup.exe",
+      "file": "BrandOS_0.1.0-pre-alpha_x64-setup.exe",
       "format": "EXE",
       "platform": "Windows 10 / 11 · 64-bit",
       "kind": "installer",
       "recommended": true,
-      "sizeBytes": 52075826,
-      "sha256": "08d48bbb11f8bcc3ef83d79170dad8720bfa48a85189459a5b9f1327d94f4973",
-      "url": "https://github.com/anas-hfd/TheBrandOS/releases/download/v0.1.0-pre-alpha/BrandOS_0.1.0_x64-setup.exe"
+      "sizeBytes": 35490304,
+      "sha256": "d87e20d467132976e2a7be66fd54b791c17cfbaf54d46e687b5342e9f5749797",
+      "url": "https://github.com/anas-hfd/TheBrandOS/releases/download/v0.1.0-pre-alpha/BrandOS_0.1.0-pre-alpha_x64-setup.exe"
     },
     {
       "id": "windows-portable",
@@ -48,9 +48,9 @@
       "platform": "Windows 10 / 11 · 64-bit",
       "kind": "portable",
       "recommended": false,
-      "sizeBytes": 35490304,
-      "sha256": "d87e20d467132976e2a7be66fd54b791c17cfbaf54d46e687b5342e9f5749797",
-      "url": "https://github.com/anas-hfd/TheBrandOS/releases/download/v0.1.0-pre-alpha/BrandOS_0.1.0-pre-alpha_x64-portable.exe"
+      "sizeBytes": 52075826,
+      "sha256": "08d48bbb11f8bcc3ef83d79170dad8720bfa48a85189459a5b9f1327d94f4973",
+      "url": "https://github.com/anas-hfd/TheBrandOS/releases/download/v0.1.0-pre-alpha/BrandOS_0.1.0_x64-setup.exe"
     },
     {
       "id": "sample-project",

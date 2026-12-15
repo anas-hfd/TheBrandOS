@@ -2,7 +2,7 @@
 /**
  * Registers a real release artifact in releases/manifest.json.
  *
- *   npm run release:add -- windows-installer "C:\\builds\\BrandOS_0.1.0_x64-setup.exe" --url "https://github.com/anas-hfd/TheBrandOS/releases/tag/v0.1.0-pre-alpha" --no-copy
+ *   npm run release:add -- windows-installer "C:\\builds\\BrandOS_0.1.0-pre-alpha_x64-setup.exe" --url "https://github.com/anas-hfd/TheBrandOS/releases/tag/v0.1.0-pre-alpha" --no-copy
  *   npm run release:add -- windows-portable "C:\\builds\\BrandOS_0.1.0-pre-alpha_x64-portable.exe" --url "https://github.com/anas-hfd/TheBrandOS/releases/tag/v0.1.0-pre-alpha" --no-copy
  *
  * What it does:

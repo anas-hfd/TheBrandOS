@@ -21,13 +21,13 @@ import "@/styles/pages.css";
 export const metadata: Metadata = {
   title: "Download the Windows Pre-Alpha Prototype",
   description:
-    "Download BrandOS Desktop Pre-Alpha Prototype for Windows 10/11 — installer, portable archive, the Vela sample .brandos project and SHA-256 verification.",
+    "Download BrandOS Desktop Pre-Alpha Prototype for Windows 10/11 — setup installer, portable executable, the Vela sample .brandos project and SHA-256 verification.",
   alternates: { canonical: "/download" },
   openGraph: {
     type: "website",
     title: "Download BrandOS Desktop Pre-Alpha Prototype (Windows)",
     description:
-      "Windows 10/11 64-bit installer, portable archive, the Vela sample .brandos project and SHA-256 verification.",
+      "Windows 10/11 64-bit setup installer, portable executable, the Vela sample .brandos project and SHA-256 verification.",
     url: "/download",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Download BrandOS Pre-Alpha Prototype" }],
   },
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Download BrandOS Desktop Pre-Alpha Prototype (Windows)",
     description:
-      "Windows 10/11 64-bit installer, portable archive, the Vela sample .brandos project and SHA-256 verification.",
+      "Windows 10/11 64-bit setup installer, portable executable, the Vela sample .brandos project and SHA-256 verification.",
     images: ["/og-image.png"],
   },
 };
@@ -52,7 +52,7 @@ export default async function DownloadPage() {
     release.artifacts.find((artifact) => artifact.id === release.recommendedArtifactId) ?? null;
   const releasedLabel = formatDate(release.releasedAt);
   const primaryCommandFile =
-    recommended?.filename ?? "BrandOS_0.1.0_x64-setup.exe";
+    recommended?.filename ?? "BrandOS_0.1.0-pre-alpha_x64-setup.exe";
   const hashCommand = `Get-FileHash .\\${primaryCommandFile} -Algorithm SHA256 | Format-List`;
 
   return (
