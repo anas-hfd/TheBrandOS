@@ -162,13 +162,22 @@ export default async function HomePage() {
             </div>
 
             <div className="hero-subactions">
-              <a href="#intro-film" className="hero-film-link">
-                <span className="hero-film-play" aria-hidden>
-                  <Play size={11} fill="currentColor" strokeWidth={0} />
-                </span>
-                Watch the 60-second intro film
-                <span className="mono">01:00</span>
-              </a>
+              <div className="hero-film-links">
+                <a href="#intro-film" className="hero-film-link">
+                  <span className="hero-film-play" aria-hidden>
+                    <Play size={11} fill="currentColor" strokeWidth={0} />
+                  </span>
+                  Watch the concept intro video
+                  <span className="mono">01:00</span>
+                </a>
+                <a href="#product-film" className="hero-film-link">
+                  <span className="hero-film-play" aria-hidden>
+                    <Play size={11} fill="currentColor" strokeWidth={0} />
+                  </span>
+                  Watch the explanatory video
+                  <span className="mono">01:30</span>
+                </a>
+              </div>
               <span className="hero-footnote mono">
                 Windows 10 / 11 · 64-bit · {release.channel} ·{" "}
                 {formatVersionLabel(release.version)}
@@ -228,7 +237,7 @@ export default async function HomePage() {
           <div className="film-copy">
             <p className="section-kicker">
               <span className="section-index">Film 01</span>
-              <span className="eyebrow">The thesis · 60 seconds</span>
+              <span className="eyebrow">Concept intro video · 60 seconds</span>
             </p>
             <h2 className="film-title">
               Seven tools.
@@ -259,19 +268,19 @@ export default async function HomePage() {
 
           <VideoSlot
             slotNumber="01"
-            eyebrow="Intro film · the BrandOS thesis"
+            eyebrow="Concept intro video · the BrandOS thesis"
             title="A brand is a system."
             duration="01:00"
             poster="/media/poster-intro.svg"
-            posterAlt="Editorial poster for the BrandOS intro film: typography reads 'A brand is a system' beside an orbital system diagram."
+            posterAlt="Editorial poster for the BrandOS concept intro video: typography reads 'A brand is a system' beside an orbital system diagram."
             src={introFilm.src}
             muxPlaybackId={introFilm.muxPlaybackId}
             available={introFilm.available}
             unavailableLabel="In final cut"
-            pendingTitle="The 60-second intro film is in final cut."
-            pendingCopy="It sets up the fragmentation problem and the BrandOS thesis in one minute. While the film is being finished, the live Vela handover is open and fully interactive."
+            pendingTitle="The concept intro video is in final cut."
+            pendingCopy="It sets up the fragmentation problem and the BrandOS thesis in one minute. While the video is being finished, the concept demo is open and fully interactive."
             pendingCta={{ label: "Open concept demo", href: "/demo" }}
-            caption="Concept film · 60 seconds · 1080p. The film is conceptual; product proof lives in the concept demo and the desktop capture below."
+            caption="Concept intro video · 60 seconds · 1080p. This video is conceptual; product proof lives in the concept demo and the explanatory desktop video below."
           />
         </div>
       </section>
@@ -324,7 +333,7 @@ export default async function HomePage() {
             <div>
               <p className="section-kicker">
                 <span className="section-index">Film 02</span>
-                <span className="eyebrow">Inside BrandOS · 90 seconds</span>
+                <span className="eyebrow">Explanatory video · 90 seconds</span>
               </p>
               <h2 className="film-title">
                 Inside BrandOS —{" "}
@@ -341,20 +350,20 @@ export default async function HomePage() {
 
           <VideoSlot
             slotNumber="02"
-            eyebrow="Product demonstration · desktop capture"
+            eyebrow="Explanatory video · desktop walkthrough"
             title="Inside BrandOS — from Canvas to client handover."
             duration="01:30"
             poster="/media/poster-demo.svg"
-            posterAlt="Editorial poster for the Inside BrandOS desktop walkthrough, listing the Canvas, Motion, Sound, Iconography, Web, Graph and Handover chapters."
+            posterAlt="Editorial poster for the BrandOS explanatory video, listing the Canvas, Motion, Sound, Iconography, Web, Graph and Handover chapters."
             src={productDemo.src}
             muxPlaybackId={productDemo.muxPlaybackId}
             available={productDemo.available}
             unavailableLabel="In final capture"
-            pendingTitle="The 90-second desktop walkthrough is in final capture."
-            pendingCopy="It records one real project moving through the verified Pre-Alpha studios — Canvas, Motion, Sound, native branded folders, batch export, Web, the graph and the exported portal. For now, the live Vela handover lets you inspect the same output in your browser."
+            pendingTitle="The explanatory video is in final capture."
+            pendingCopy="It records one real project moving through the Pre-Alpha studios — Canvas, Motion, Sound, native branded folders, batch export, Web, the graph and the exported portal. For now, the concept demo lets you inspect the same output in your browser."
             pendingCta={{ label: "Open concept demo", href: "/demo" }}
             chapters={productChapters}
-            caption="Unedited desktop capture · 90 seconds · 1080p MP4. Only workflows verified in the Windows Pre-Alpha Prototype appear in this film."
+            caption="Explanatory video · 90 seconds · 1080p unedited desktop capture. Only workflows running in the Windows Pre-Alpha Prototype appear in this video."
           />
         </div>
       </section>

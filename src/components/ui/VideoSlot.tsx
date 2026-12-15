@@ -106,7 +106,7 @@ export function VideoSlot({
           </span>
           <span className={cn("video-poster-state", !available && "is-pending")}>
             <span className="dot" aria-hidden />
-            {available ? "Watch film" : unavailableLabel}
+            {available ? "Watch video" : unavailableLabel}
           </span>
         </span>
         <span className="video-play" aria-hidden>
