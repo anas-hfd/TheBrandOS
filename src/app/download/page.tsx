@@ -52,7 +52,7 @@ export default async function DownloadPage() {
     release.artifacts.find((artifact) => artifact.id === release.recommendedArtifactId) ?? null;
   const releasedLabel = formatDate(release.releasedAt);
   const primaryCommandFile =
-    recommended?.filename ?? "BrandOS_0.1.0-pre-alpha_x64-setup.exe";
+    recommended?.filename ?? "BrandOS_0.1.0-pre-alpha_x64-portable.exe";
   const hashCommand = `Get-FileHash .\\${primaryCommandFile} -Algorithm SHA256 | Format-List`;
 
   return (
@@ -74,7 +74,7 @@ export default async function DownloadPage() {
             </p>
             <div className="page-hero-meta mono">
               <span>Windows 10 / 11 · 64-bit</span>
-              <span>Setup EXE + portable EXE + .brandos sample</span>
+              <span>Portable EXE + setup EXE + .brandos sample</span>
               <span>SHA-256 published per artifact</span>
             </div>
           </div>
@@ -296,15 +296,15 @@ export default async function DownloadPage() {
                 <ol className="install-steps">
                   <li>
                     <span className="mono">01</span>
-                    Download the official Windows installer above.
+                    Download the Windows portable executable (or setup installer) above.
                   </li>
                   <li>
                     <span className="mono">02</span>
-                    Open the downloaded file and follow the Windows installer steps.
+                    Run the portable executable directly, or follow the setup installer steps.
                   </li>
                   <li>
                     <span className="mono">03</span>
-                    Launch BrandOS Desktop from the Start menu.
+                    Launch BrandOS Desktop.
                   </li>
                   <li>
                     <span className="mono">04</span>

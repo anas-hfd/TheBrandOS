@@ -116,15 +116,15 @@ data/                  Runtime SQLite database (gitignored, created on first wri
 
 | Artifact id | Filename | Notes |
 | --- | --- | --- |
-| `windows-installer` | `BrandOS_0.1.0-pre-alpha_x64-setup.exe` | Recommended setup installer |
-| `windows-portable` | `BrandOS_0.1.0-pre-alpha_x64-portable.exe` | Portable executable |
+| `windows-portable` | `BrandOS_0.1.0-pre-alpha_x64-portable.exe` | Recommended portable executable |
+| `windows-installer` | `BrandOS_0.1.0_x64-setup.exe` | Windows setup installer |
 | `sample-project` | `BrandOS_Sample.brandos` | Vela sample project |
 
 Register or update an artifact with:
 
 ```powershell
-npm run release:add -- windows-installer "C:\builds\BrandOS_0.1.0-pre-alpha_x64-setup.exe" --url "https://github.com/anas-hfd/TheBrandOS/releases/tag/v0.1.0-pre-alpha" --no-copy
 npm run release:add -- windows-portable "C:\builds\BrandOS_0.1.0-pre-alpha_x64-portable.exe" --url "https://github.com/anas-hfd/TheBrandOS/releases/tag/v0.1.0-pre-alpha" --no-copy
+npm run release:add -- windows-installer "C:\builds\BrandOS_0.1.0_x64-setup.exe" --url "https://github.com/anas-hfd/TheBrandOS/releases/tag/v0.1.0-pre-alpha" --no-copy
 npm run release:add -- sample-project "C:\builds\BrandOS_Sample.brandos"
 ```
 
@@ -216,7 +216,7 @@ The smoke test fails on redirects of the main routes, missing CSP, missing secur
 
 - [x] Public product home on a `.tech` domain (`https://theBrandOS.tech`)
 - [x] Full-stack build with real server routes and persistence (Cloudflare D1 / SQLite) — not a standalone landing page
-- [x] Clear download path for the working Windows Pre-Alpha Prototype (`BrandOS_0.1.0-pre-alpha_x64-setup.exe` + `BrandOS_0.1.0-pre-alpha_x64-portable.exe`)
+- [x] Clear download path for the working Windows Pre-Alpha Prototype (`BrandOS_0.1.0-pre-alpha_x64-portable.exe` + `BrandOS_0.1.0_x64-setup.exe`)
 - [x] Interactive concept demo anyone can inspect without installing (`/demo`)
 - [x] Honest status labelling: **Pre-Alpha Prototype · Active Development** vs **In Active Sprint** vs **Next Milestone / Roadmap**
 - [x] AI / voice features clearly marked roadmap, with rights-and-consent note
