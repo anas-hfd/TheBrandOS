@@ -1,6 +1,6 @@
 export type StatusTone = "live" | "sprint" | "next";
 
-export interface StatusRow {
+interface StatusRow {
   id: string;
   capability: string;
   statusLabel: string;

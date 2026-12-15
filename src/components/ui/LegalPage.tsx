@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import "@/styles/pages.css";
 
-export interface LegalSection {
+interface LegalSection {
   id: string;
   title: string;
   body: ReactNode;

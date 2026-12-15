@@ -14,9 +14,9 @@ type GlobalWithDb = typeof globalThis & {
   __brandosMemoryLimits?: Map<string, { count: number; resetAt: number }>;
 };
 
-export type DatabaseStatus = "ok" | "unconfigured" | "error";
+type DatabaseStatus = "ok" | "unconfigured" | "error";
 
-export interface RateLimitResult {
+interface RateLimitResult {
   allowed: boolean;
   remaining: number;
   retryAfterSeconds: number;

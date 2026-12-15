@@ -281,7 +281,7 @@ if (flags.move && !flags.noCopy && !samePath) {
 const sizeWarningMb = 250;
 console.log("");
 console.log("Release artifact registered");
-console.log("───────────────────────────");
+console.log("---------------------------");
 console.log(`  Artifact     ${artifact.label} (${artifact.id})`);
 console.log(`  ${flags.noCopy ? "Hashed from " : "Copied to   "} ${targetToHash}`);
 console.log(`  Manifest as  ${artifact.filename}`);

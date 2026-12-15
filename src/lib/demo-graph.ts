@@ -8,14 +8,14 @@ import {
   type DemoNode,
 } from "@/content/demo";
 
-export interface DemoGraphCheck {
+interface DemoGraphCheck {
   id: string;
   label: string;
   passed: boolean;
   detail: string;
 }
 
-export interface DemoGraphValidation {
+interface DemoGraphValidation {
   valid: boolean;
   passed: number;
   total: number;

@@ -1,5 +1,5 @@
 :root {
-  /* ── Core canvas & ink ──────────────────────────────────────────── */
+  /* Core canvas & ink */
   --bg: #09090b;
   --bg-2: #0b0b0e;
   --bg-3: #0e0e13;
@@ -10,13 +10,13 @@
   --line-strong: rgba(255, 255, 255, 0.14);
   --line-soft: rgba(255, 255, 255, 0.05);
 
-  /* ── Type colour ────────────────────────────────────────────────── */
+  /* Type colour */
   --text: #f4f4f5;
   --text-2: #a1a1aa;
   --text-3: #71717a;
   --ink-on-light: #111315;
 
-  /* ── Brand accents ──────────────────────────────────────────────── */
+  /* Brand accents */
   --violet: #7c3aed;
   --violet-bright: #a855f7;
   --violet-light: #c4b5fd;
@@ -38,7 +38,7 @@
   --danger-soft: rgba(248, 113, 113, 0.12);
   --danger-line: rgba(248, 113, 113, 0.32);
 
-  /* ── Vela demo brand tokens ─────────────────────────────────────── */
+  /* Vela demo brand tokens */
   --signal: #ff5c35;
   --signal-deep: #e8481f;
   --signal-soft: rgba(255, 92, 53, 0.12);
@@ -53,18 +53,18 @@
   --tide: #0f766e;
   --honey: #e8b04b;
 
-  /* ── Typography ─────────────────────────────────────────────────── */
+  /* Typography */
   --font-sans: var(--font-geist-sans), "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
   --font-serif: var(--font-geist-serif), Georgia, "Times New Roman", serif;
 
-  /* ── Layout ─────────────────────────────────────────────────────── */
+  /* Layout */
   --container: 1320px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --header-h: 68px;
   --section-pad: clamp(4.75rem, 9vw, 8.5rem);
 
-  /* ── Radii, shadows, motion ─────────────────────────────────────── */
+  /* Radii, shadows, motion */
   --radius-xs: 6px;
   --radius-sm: 10px;
   --radius: 14px;

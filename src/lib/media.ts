@@ -5,7 +5,7 @@ import path from "node:path";
 
 import { getOptionalCloudflareEnv, isCloudflareWorkersRuntime } from "@/lib/cloudflare";
 
-export interface ResolvedMedia {
+interface ResolvedMedia {
   available: boolean;
   src: string;
   muxPlaybackId?: string;

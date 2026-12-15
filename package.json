@@ -2,7 +2,7 @@
   "name": "brandos-web",
   "version": "0.1.0",
   "private": true,
-  "description": "theBrandOS.tech — the public product home and live handover demo for BrandOS.",
+  "description": "theBrandOS.tech — the public product home and concept demo for BrandOS.",
   "engines": {
     "node": ">=22.5.0"
   },

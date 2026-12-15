@@ -1,4 +1,4 @@
-export type DemoStudio =
+type DemoStudio =
   | "universe"
   | "canvas"
   | "motion"

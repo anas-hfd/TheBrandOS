@@ -34,15 +34,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const productChapters = [
-  { time: "0:00", label: "Canvas — draw the BrandOS vector mark" },
-  { time: "0:15", label: "Motion — import Separate Layers, then play" },
-  { time: "0:35", label: "Sound — synchronized Motion preview" },
-  { time: "0:50", label: "Iconography — native branded folders & business tree" },
-  { time: "1:05", label: "Web, batch multi-format export & HTML portal" },
-  { time: "1:20", label: "Closing card — BYO-AI Universe & voice continuity" },
-];
-
 export default async function HomePage() {
   const release = await getReleaseMeta();
   const nonce = (await headers()).get("x-nonce") ?? undefined;
@@ -122,7 +113,7 @@ export default async function HomePage() {
         }}
       />
 
-      {/* ── Hero ─────────────────────────────────────────────────────── */}
+      {/* Hero */}
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-backdrop" aria-hidden>
           <span className="hero-grid" />
@@ -168,14 +159,12 @@ export default async function HomePage() {
                     <Play size={11} fill="currentColor" strokeWidth={0} />
                   </span>
                   Watch the concept intro video
-                  <span className="mono">01:00</span>
                 </a>
                 <a href="#product-film" className="hero-film-link">
                   <span className="hero-film-play" aria-hidden>
                     <Play size={11} fill="currentColor" strokeWidth={0} />
                   </span>
                   Watch the explanatory video
-                  <span className="mono">01:30</span>
                 </a>
               </div>
               <span className="hero-footnote mono">
@@ -231,13 +220,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── Film 01: Intro ───────────────────────────────────────────── */}
+      {/* Film 01: Concept intro */}
       <section id="intro-film" className="film-section film-section--intro">
         <div className="container film-intro-grid">
           <div className="film-copy">
             <p className="section-kicker">
               <span className="section-index">Film 01</span>
-              <span className="eyebrow">Concept intro video · 60 seconds</span>
+              <span className="eyebrow">Concept intro video</span>
             </p>
             <h2 className="film-title">
               Seven tools.
@@ -247,20 +236,20 @@ export default async function HomePage() {
               <span className="title-em">One connected system.</span>
             </h2>
             <p className="copy">
-              A 60-second introduction to the fragmentation tax — and why a brand should behave
-              like one connected system instead of a trail of disconnected exports.
+              An introduction to the fragmentation tax — and why a brand should behave like one
+              connected system instead of a trail of disconnected exports.
             </p>
             <ul className="film-points">
               <li>
-                <span className="mono">00:00</span>
+                <span className="mono">01</span>
                 Why brand work fractures across tools
               </li>
               <li>
-                <span className="mono">00:20</span>
+                <span className="mono">02</span>
                 What a shared Brand Universe changes
               </li>
               <li>
-                <span className="mono">00:40</span>
+                <span className="mono">03</span>
                 Create. Connect. Deliver.
               </li>
             </ul>
@@ -270,7 +259,6 @@ export default async function HomePage() {
             slotNumber="01"
             eyebrow="Concept intro video · the BrandOS thesis"
             title="A brand is a system."
-            duration="01:00"
             poster="/media/poster-intro.svg"
             posterAlt="Editorial poster for the BrandOS concept intro video: typography reads 'A brand is a system' beside an orbital system diagram."
             src={introFilm.src}
@@ -278,18 +266,18 @@ export default async function HomePage() {
             available={introFilm.available}
             unavailableLabel="In final cut"
             pendingTitle="The concept intro video is in final cut."
-            pendingCopy="It sets up the fragmentation problem and the BrandOS thesis in one minute. While the video is being finished, the concept demo is open and fully interactive."
+            pendingCopy="It sets up the fragmentation problem and the BrandOS thesis. While the video is being finished, the concept demo is open and fully interactive."
             pendingCta={{ label: "Open concept demo", href: "/demo" }}
-            caption="Concept intro video · 60 seconds · 1080p. This video is conceptual; product proof lives in the concept demo and the explanatory desktop video below."
+            caption="Concept intro video · 1080p. This video is conceptual; product proof lives in the concept demo and the explanatory desktop video below."
           />
         </div>
       </section>
 
-      {/* ── Problem + workflow ───────────────────────────────────────── */}
+      {/* Problem and workflow */}
       <ProblemSection />
       <WorkflowBand />
 
-      {/* ── Studios ──────────────────────────────────────────────────── */}
+      {/* Studios */}
       <section id="studios" className="section section--studios">
         <div className="container">
           <SectionHeading
@@ -326,14 +314,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── Film 02: Desktop walkthrough ─────────────────────────────── */}
+      {/* Film 02: Explanatory video */}
       <section id="product-film" className="film-section film-section--product">
         <div className="container">
           <div className="product-film-head">
             <div>
               <p className="section-kicker">
                 <span className="section-index">Film 02</span>
-                <span className="eyebrow">Explanatory video · 90 seconds</span>
+                <span className="eyebrow">Explanatory video</span>
               </p>
               <h2 className="film-title">
                 Inside BrandOS —{" "}
@@ -341,10 +329,10 @@ export default async function HomePage() {
               </h2>
             </div>
             <p className="copy">
-              A 90-second, unedited 1080p desktop walkthrough of the workflows running in the
-              Pre-Alpha Prototype: Canvas, Motion with Separate Layers, Sound sync, native branded
-              folders, batch export, Web Studio, the dependency graph and the exported HTML portal.
-              No unfinished archetypes, no fabricated UI.
+              An unedited 1080p desktop walkthrough of the workflows running in the Pre-Alpha
+              Prototype: Canvas, Motion with Separate Layers, Sound sync, native branded folders,
+              batch export, Web Studio, the dependency graph and the exported HTML portal. No
+              unfinished archetypes, no fabricated UI.
             </p>
           </div>
 
@@ -352,9 +340,8 @@ export default async function HomePage() {
             slotNumber="02"
             eyebrow="Explanatory video · desktop walkthrough"
             title="Inside BrandOS — from Canvas to client handover."
-            duration="01:30"
             poster="/media/poster-demo.svg"
-            posterAlt="Editorial poster for the BrandOS explanatory video, listing the Canvas, Motion, Sound, Iconography, Web, Graph and Handover chapters."
+            posterAlt="Editorial poster for the BrandOS explanatory video covering Canvas, Motion, Sound, Iconography, Web, Graph and Handover."
             src={productDemo.src}
             muxPlaybackId={productDemo.muxPlaybackId}
             available={productDemo.available}
@@ -362,19 +349,18 @@ export default async function HomePage() {
             pendingTitle="The explanatory video is in final capture."
             pendingCopy="It records one real project moving through the Pre-Alpha studios — Canvas, Motion, Sound, native branded folders, batch export, Web, the graph and the exported portal. For now, the concept demo lets you inspect the same output in your browser."
             pendingCta={{ label: "Open concept demo", href: "/demo" }}
-            chapters={productChapters}
-            caption="Explanatory video · 90 seconds · 1080p unedited desktop capture. Only workflows running in the Windows Pre-Alpha Prototype appear in this video."
+            caption="Explanatory video · 1080p unedited desktop capture. Only workflows running in the Windows Pre-Alpha Prototype appear in this video."
           />
         </div>
       </section>
 
-      {/* ── AI vision ────────────────────────────────────────────────── */}
+      {/* AI vision */}
       <AiSection />
 
-      {/* ── Architecture ─────────────────────────────────────────────── */}
+      {/* Architecture */}
       <ArchitectureSection />
 
-      {/* ── Build status ─────────────────────────────────────────────── */}
+      {/* Build status */}
       <section id="status" className="section section--status">
         <div className="container">
           <SectionHeading
@@ -402,7 +388,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── Founder, final CTA & updates ─────────────────────────────── */}
+      {/* Founder and updates */}
       <FounderSection version={release.version} channel={release.channel} />
     </>
   );

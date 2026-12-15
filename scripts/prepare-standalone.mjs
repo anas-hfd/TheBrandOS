@@ -4,7 +4,7 @@
  *
  * Next.js emits the standalone server without static assets. This copies
  * `.next/static` and `public/` into `.next/standalone/` so the standalone
- * directory is self-contained and can be shipped as-is (including in Docker).
+ * directory is self-contained.
  */
 import { cpSync, existsSync, rmSync } from "node:fs";
 import path from "node:path";

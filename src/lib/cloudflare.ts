@@ -2,7 +2,7 @@ import "server-only";
 
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
-export interface BrandOsCloudflareEnv extends CloudflareEnv {
+interface BrandOsCloudflareEnv extends CloudflareEnv {
   DB?: D1Database;
   RELEASES_BUCKET?: R2Bucket;
   APP_SECRET?: string;

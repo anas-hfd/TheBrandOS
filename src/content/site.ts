@@ -16,7 +16,7 @@ export const siteConfig = {
   releaseChannel: "Pre-Alpha Prototype · Active Development",
 } as const;
 
-export interface NavLink {
+interface NavLink {
   label: string;
   href: string;
   live?: boolean;

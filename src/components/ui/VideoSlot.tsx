@@ -12,17 +12,12 @@ const MuxVideoPlayer = dynamic(() => import("./MuxVideoPlayer"), {
   loading: () => <div className="video-dialog-loading mono">Loading Mux player…</div>,
 });
 
-export interface VideoChapter {
-  time: string;
-  label: string;
-}
-
 interface VideoSlotProps {
   id?: string;
   slotNumber: string;
   eyebrow: string;
   title: string;
-  duration: string;
+  duration?: string;
   poster: string;
   posterAlt: string;
   /** Path under /public, e.g. /media/intro-film.mp4 */
@@ -34,7 +29,6 @@ interface VideoSlotProps {
   pendingTitle: string;
   pendingCopy: string;
   pendingCta: { label: string; href: string };
-  chapters?: VideoChapter[];
   caption?: string;
   className?: string;
 }
@@ -54,7 +48,6 @@ export function VideoSlot({
   pendingTitle,
   pendingCopy,
   pendingCta,
-  chapters,
   caption,
   className,
 }: VideoSlotProps) {
@@ -79,6 +72,8 @@ export function VideoSlot({
     document.body.classList.remove("modal-open");
   };
 
+  const slotLabel = duration ? `Film ${slotNumber} · ${duration}` : `Film ${slotNumber}`;
+
   return (
     <figure className={cn("video-slot", className)} id={id}>
       <button
@@ -86,7 +81,9 @@ export function VideoSlot({
         className="video-poster"
         onClick={openDialog}
         aria-label={
-          available ? `Play ${title} (${duration})` : `${unavailableLabel}: ${title}`
+          available
+            ? `Play ${title}${duration ? ` (${duration})` : ""}`
+            : `${unavailableLabel}: ${title}`
         }
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -101,9 +98,7 @@ export function VideoSlot({
         />
         <span className="video-poster-veil" aria-hidden />
         <span className="video-poster-top">
-          <span className="video-poster-tag">
-            Film {slotNumber} · {duration}
-          </span>
+          <span className="video-poster-tag">{slotLabel}</span>
           <span className={cn("video-poster-state", !available && "is-pending")}>
             <span className="dot" aria-hidden />
             {available ? "Watch video" : unavailableLabel}
@@ -118,19 +113,9 @@ export function VideoSlot({
         </span>
       </button>
 
-      {caption || chapters ? (
+      {caption ? (
         <figcaption className="video-caption">
-          {caption ? <p>{caption}</p> : null}
-          {chapters ? (
-            <ol className="video-chapters" aria-label={`${title} chapters`}>
-              {chapters.map((chapter) => (
-                <li key={chapter.time}>
-                  <span className="mono">{chapter.time}</span>
-                  <span>{chapter.label}</span>
-                </li>
-              ))}
-            </ol>
-          ) : null}
+          <p>{caption}</p>
         </figcaption>
       ) : null}
 
@@ -145,9 +130,7 @@ export function VideoSlot({
       >
         <div className="video-dialog-panel">
           <div className="video-dialog-bar">
-            <span className="mono">
-              Film {slotNumber} · {duration}
-            </span>
+            <span className="mono">{slotLabel}</span>
             <button type="button" className="icon-button" onClick={closeDialog} aria-label="Close video">
               <X size={18} aria-hidden />
             </button>
@@ -189,16 +172,6 @@ export function VideoSlot({
             </div>
           )}
 
-          {available && chapters ? (
-            <ol className="video-dialog-chapters">
-              {chapters.map((chapter) => (
-                <li key={chapter.time}>
-                  <span className="mono">{chapter.time}</span>
-                  <span>{chapter.label}</span>
-                </li>
-              ))}
-            </ol>
-          ) : null}
         </div>
       </dialog>
 

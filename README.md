@@ -140,10 +140,10 @@ The home page checks for the files at request time (`src/lib/media.ts`):
 
 | Slot | File to add | Poster already present |
 | --- | --- | --- |
-| Film 01 — 60 s intro film | `public/media/intro-film.mp4` | `public/media/poster-intro.svg` |
-| Film 02 — 90 s product demo | `public/media/product-demo.mp4` | `public/media/poster-demo.svg` |
+| Film 01 — Concept intro video | `public/media/intro-film.mp4` | `public/media/poster-intro.svg` |
+| Film 02 — Explanatory video | `public/media/product-demo.mp4` | `public/media/poster-demo.svg` |
 
-Drop in web-optimized 1920×1080 MP4s (H.264 + AAC, `faststart`). The poster buttons switch from the honest pending dialog to a playing `<video>` automatically. Keep the demo chapter markers in `src/app/page.tsx` (`productChapters`) aligned with the final edit. More detail is in `public/media/README.md`.
+Set `MUX_INTRO_PLAYBACK_ID` and `MUX_PRODUCT_PLAYBACK_ID` for Mux streaming, or drop web-optimized 1920×1080 MP4s (H.264 + AAC, `faststart`) into `public/media/`. The poster buttons switch from the honest pending dialog to the playing video automatically.
 
 After adding videos or release files to a running standalone build, remember that `public/` is copied into `.next/standalone/public` at build time — rebuild, or add the files to both locations (Docker builds copy them on the next `docker compose build`).
 

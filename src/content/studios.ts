@@ -8,7 +8,7 @@ export type StudioId =
   | "iconography"
   | "export";
 
-export type StudioTone = "core" | "live";
+type StudioTone = "core" | "live";
 
 export interface Studio {
   id: StudioId;

@@ -1,11 +1,10 @@
-export interface ChangelogEntry {
+interface ChangelogEntry {
   milestone: string;
   title: string;
   tag: string | null;
   summary: string;
   details: string[];
   stage: "shipped" | "active";
-  /** Add YYYY-MM-DD and commitUrl when syncing docs/BRANDOS_DEVELOPMENT_STATE.md. */
   date?: string;
   commitUrl?: string;
 }

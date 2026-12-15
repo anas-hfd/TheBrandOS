@@ -111,7 +111,7 @@ export function apiError(
   return jsonNoStore({ ok: false, error: { code, message } }, { status, headers: extraHeaders });
 }
 
-export type ParsedBody =
+type ParsedBody =
   | { ok: true; value: unknown }
   | { ok: false; response: Response };
 

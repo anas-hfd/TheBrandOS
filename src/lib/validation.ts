@@ -32,5 +32,3 @@ export const subscribeSchema = z
     companyWebsite: z.string().max(200).optional().default(""),
   })
   .strict();
-
-export type SubscribeInput = z.infer<typeof subscribeSchema>;

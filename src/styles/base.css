@@ -281,7 +281,7 @@ code {
   }
 }
 
-/* ── Gradient emphasis (brand accent, used sparingly) ─────────────── */
+/* Gradient emphasis (brand accent, used sparingly) */
 .title-em {
   background: linear-gradient(100deg, #e9d5ff 0%, #c084fc 42%, #a855f7 82%);
   -webkit-background-clip: text;
@@ -298,7 +298,7 @@ code {
   color: transparent;
 }
 
-/* ── Section heading system ───────────────────────────────────────── */
+/* Section heading system */
 .section {
   position: relative;
   padding-block: var(--section-pad);
@@ -376,7 +376,7 @@ code {
   max-width: 26ch;
 }
 
-/* ── Buttons ──────────────────────────────────────────────────────── */
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -472,7 +472,7 @@ code {
   transform: none;
 }
 
-/* ── Text links ───────────────────────────────────────────────────── */
+/* Text links */
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -505,7 +505,7 @@ code {
   font-size: 0.8rem;
 }
 
-/* ── Pills, chips, status ─────────────────────────────────────────── */
+/* Pills, chips, status */
 .hero-pill {
   display: inline-flex;
   align-items: center;
@@ -594,7 +594,7 @@ code {
   background: var(--danger);
 }
 
-/* ── Copy button & icon button ────────────────────────────────────── */
+/* Copy button & icon button */
 .copy-button {
   display: inline-flex;
   align-items: center;
@@ -641,7 +641,7 @@ code {
   border-color: var(--line-strong);
 }
 
-/* ── Reduced motion ───────────────────────────────────────────────── */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

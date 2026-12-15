@@ -148,7 +148,7 @@ function handoverManifestJson(servedAt: string): string {
   )}\n`;
 }
 
-export interface DemoAssetDefinition {
+interface DemoAssetDefinition {
   slug: DemoAssetSlug;
   filename: string;
   contentType: string;
@@ -201,7 +201,7 @@ const registry: Record<DemoAssetSlug, DemoAssetDefinition> = {
   },
 };
 
-export function isDemoAssetSlug(value: string): value is DemoAssetSlug {
+function isDemoAssetSlug(value: string): value is DemoAssetSlug {
   return (demoAssetSlugs as readonly string[]).includes(value);
 }
 

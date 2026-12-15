@@ -96,8 +96,8 @@ const manifestSchema = z.object({
   artifacts: z.array(artifactSchema).max(12),
 });
 
-export type ReleaseManifest = z.infer<typeof manifestSchema>;
-export type ReleaseManifestArtifact = z.infer<typeof artifactSchema>;
+type ReleaseManifest = z.infer<typeof manifestSchema>;
+type ReleaseManifestArtifact = z.infer<typeof artifactSchema>;
 
 export interface PublicArtifact {
   id: string;
@@ -114,7 +114,7 @@ export interface PublicArtifact {
   downloadUrl: string | null;
 }
 
-export interface PublicRelease {
+interface PublicRelease {
   manifestValid: boolean;
   product: string;
   channel: string;
@@ -130,7 +130,7 @@ export interface PublicRelease {
   sampleReady: boolean;
 }
 
-export interface ReleaseMeta {
+interface ReleaseMeta {
   manifestValid: boolean;
   product: string;
   channel: string;
@@ -140,7 +140,7 @@ export interface ReleaseMeta {
   sampleReady: boolean;
 }
 
-export type ResolvedDownload =
+type ResolvedDownload =
   | {
       source: "fs";
       artifact: PublicArtifact;
@@ -172,7 +172,7 @@ function hashCache(): Map<string, { mtimeMs: number; size: number; sha256: strin
   return store.__brandosHashCache;
 }
 
-export function getReleasesDir(): string {
+function getReleasesDir(): string {
   const configured = process.env.BRANDOS_RELEASES_DIR;
   if (!configured) return path.join(process.cwd(), "releases");
   return path.isAbsolute(configured)
@@ -193,7 +193,7 @@ function safeArtifactPath(leafName: string): string | null {
   return resolved;
 }
 
-export function readManifest(): ReleaseManifest {
+function readManifest(): ReleaseManifest {
   if (!isCloudflareWorkersRuntime()) {
     const target = manifestPath();
     if (existsSync(/* turbopackIgnore: true */ target)) {
