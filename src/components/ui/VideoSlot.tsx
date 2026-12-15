@@ -1,10 +1,16 @@
 "use client";
 
 import { ArrowUpRight, Play, X } from "lucide-react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
+
+const MuxVideoPlayer = dynamic(() => import("./MuxVideoPlayer"), {
+  ssr: false,
+  loading: () => <div className="video-dialog-loading mono">Loading Mux player…</div>,
+});
 
 export interface VideoChapter {
   time: string;
@@ -21,6 +27,8 @@ interface VideoSlotProps {
   posterAlt: string;
   /** Path under /public, e.g. /media/intro-film.mp4 */
   src: string;
+  /** Optional Mux Playback ID; takes precedence over raw <video> when set. */
+  muxPlaybackId?: string;
   available: boolean;
   unavailableLabel: string;
   pendingTitle: string;
@@ -40,6 +48,7 @@ export function VideoSlot({
   poster,
   posterAlt,
   src,
+  muxPlaybackId,
   available,
   unavailableLabel,
   pendingTitle,
@@ -146,11 +155,17 @@ export function VideoSlot({
 
           {available ? (
             <div className="video-dialog-player">
-              <video controls autoPlay playsInline poster={poster} preload="metadata">
-                <source src={src} type="video/mp4" />
-                Your browser cannot play this video.{" "}
-                <a href={src}>Download the MP4</a>.
-              </video>
+              {open ? (
+                muxPlaybackId ? (
+                  <MuxVideoPlayer playbackId={muxPlaybackId} poster={poster} title={title} />
+                ) : (
+                  <video controls autoPlay playsInline poster={poster} preload="metadata">
+                    <source src={src} type="video/mp4" />
+                    Your browser cannot play this video.{" "}
+                    <a href={src}>Download the MP4</a>.
+                  </video>
+                )
+              ) : null}
             </div>
           ) : (
             <div className="video-dialog-pending">
@@ -168,7 +183,7 @@ export function VideoSlot({
                   <ArrowUpRight size={16} aria-hidden />
                 </Link>
                 <p className="video-dialog-slot mono">
-                  Slot ready · {src.replace(/^\//, "")} · 1080p MP4
+                  Slot ready · Mux playback or 1080p MP4
                 </p>
               </div>
             </div>

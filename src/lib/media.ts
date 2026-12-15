@@ -8,7 +8,10 @@ import { getOptionalCloudflareEnv, isCloudflareWorkersRuntime } from "@/lib/clou
 export interface ResolvedMedia {
   available: boolean;
   src: string;
+  muxPlaybackId?: string;
 }
+
+const MUX_PLAYBACK_ID_PATTERN = /^[A-Za-z0-9_-]{8,128}$/;
 
 function isSafeOverrideUrl(value: string | undefined): value is string {
   if (!value) return false;
@@ -21,19 +24,31 @@ function isSafeOverrideUrl(value: string | undefined): value is string {
   }
 }
 
+function isValidMuxPlaybackId(value: string | undefined): value is string {
+  return Boolean(value && MUX_PLAYBACK_ID_PATTERN.test(value));
+}
+
 /**
- * Resolves whether a media slot is available across both Cloudflare Workers
- * (external CDN/R2 URL or Workers Static Assets) and local Node.js `public/`.
+ * Resolves whether a media slot is available across Mux Playback IDs,
+ * external HTTPS/CDN URLs, Cloudflare Workers Static Assets, or local `public/`.
  */
 export async function resolveMediaSource(
   publicPath: string,
   envKey?: "INTRO_FILM_URL" | "PRODUCT_DEMO_URL",
+  muxEnvKey?: "MUX_INTRO_PLAYBACK_ID" | "MUX_DEMO_PLAYBACK_ID",
 ): Promise<ResolvedMedia> {
   if (!/^\/[A-Za-z0-9._/-]+$/.test(publicPath) || publicPath.includes("..")) {
     return { available: false, src: publicPath };
   }
 
   const cfEnv = await getOptionalCloudflareEnv();
+
+  const muxPlaybackId =
+    (muxEnvKey ? cfEnv?.[muxEnvKey] ?? process.env[muxEnvKey] : undefined)?.trim() || undefined;
+  if (isValidMuxPlaybackId(muxPlaybackId)) {
+    return { available: true, src: publicPath, muxPlaybackId };
+  }
+
   const overrideUrl =
     (envKey ? cfEnv?.[envKey] ?? process.env[envKey] : undefined)?.trim() || undefined;
 

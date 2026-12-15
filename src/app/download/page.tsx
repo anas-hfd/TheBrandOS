@@ -98,7 +98,7 @@ export default async function DownloadPage() {
       <section className="section section--download">
         <div className="container download-grid">
           <div className="download-main">
-            {release.available && recommended && recommended.downloadUrl && recommended.sha256 ? (
+            {release.available && recommended && recommended.downloadUrl ? (
               <article className="release-card release-card--ready">
                 <div className="release-card-top">
                   <span className="status-pill status-pill--live">
@@ -131,13 +131,15 @@ export default async function DownloadPage() {
                   </div>
                 </div>
 
-                <div className="hash-box">
-                  <div className="hash-box-text">
-                    <span className="mono">SHA-256 · computed from the published file</span>
-                    <code>{recommended.sha256}</code>
+                {recommended.sha256 ? (
+                  <div className="hash-box">
+                    <div className="hash-box-text">
+                      <span className="mono">SHA-256 · computed from the published file</span>
+                      <code>{recommended.sha256}</code>
+                    </div>
+                    <CopyButton value={recommended.sha256} label="Copy hash" />
                   </div>
-                  <CopyButton value={recommended.sha256} label="Copy hash" />
-                </div>
+                ) : null}
               </article>
             ) : (
               <article className="release-card release-card--pending">

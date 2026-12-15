@@ -10,8 +10,13 @@ export interface BrandOsCloudflareEnv extends CloudflareEnv {
   NEXT_PUBLIC_SITE_URL?: string;
   TRUST_PROXY?: string;
   BRANDOS_RELEASES_BASE_URL?: string;
+  WINDOWS_INSTALLER_URL?: string;
+  WINDOWS_PORTABLE_URL?: string;
+  SAMPLE_PROJECT_URL?: string;
   INTRO_FILM_URL?: string;
   PRODUCT_DEMO_URL?: string;
+  MUX_INTRO_PLAYBACK_ID?: string;
+  MUX_DEMO_PLAYBACK_ID?: string;
 }
 
 /**

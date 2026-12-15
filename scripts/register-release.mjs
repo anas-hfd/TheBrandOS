@@ -15,6 +15,8 @@
  *   --version <value>     Update manifest.version and rewrite version strings in artifact filenames.
  *   --signed true|false   Update manifest.signed (code-signing status).
  *   --date <ISO date>     Override the releasedAt timestamp (defaults to now).
+ *   --url <https://...>   Attach an external download URL (e.g., Google Drive, GitHub Releases, R2).
+ *   --no-copy             Hash the local file in place without copying it into releases/.
  *   --move                Remove the source file after it has been copied and hashed.
  *
  * Environment:
@@ -51,6 +53,10 @@ function parseArgs(argv) {
     if (arg === "--") continue;
     if (arg === "--move") {
       flags.move = true;
+      continue;
+    }
+    if (arg === "--no-copy") {
+      flags.noCopy = true;
       continue;
     }
     if (arg.startsWith("--")) {
@@ -116,16 +122,37 @@ if (positional.length !== 2) {
       "Artifact ids come from releases/manifest.json (for example: windows-installer,",
       "windows-portable, sample-project).",
       "",
-      "Options: --version <value>  --signed true|false  --date <ISO date>  --move",
+      "Options: --version <value>  --signed true|false  --date <ISO date>  --url <https://...>  --no-copy  --move",
     ].join("\n"),
   );
 }
 
 const [artifactId, sourceArg] = positional;
 
-const allowedFlags = new Set(["version", "signed", "date", "move"]);
+const allowedFlags = new Set(["version", "signed", "date", "move", "url", "noCopy"]);
 for (const key of Object.keys(flags)) {
   if (!allowedFlags.has(key)) fail(`Unknown flag --${key}.`);
+}
+
+function normalizeExternalUrl(rawUrl) {
+  let parsed;
+  try {
+    parsed = new URL(rawUrl.trim());
+  } catch {
+    fail(`Invalid --url "${rawUrl}".`);
+  }
+  if (parsed.protocol !== "https:") {
+    fail(`--url must start with https:// (got "${rawUrl}").`);
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (host === "drive.google.com" || host === "drive.usercontent.google.com") {
+    const match = parsed.pathname.match(/\/file\/d\/([A-Za-z0-9_-]+)/);
+    const id = match?.[1] ?? parsed.searchParams.get("id");
+    if (id && /^[A-Za-z0-9_-]{10,120}$/.test(id)) {
+      return `https://drive.usercontent.google.com/download?id=${encodeURIComponent(id)}&export=download&confirm=t`;
+    }
+  }
+  return parsed.toString();
 }
 
 const releasesDir = (() => {
@@ -209,17 +236,23 @@ if (path.dirname(destinationPath) !== path.resolve(releasesDir)) {
   fail("Refusing to write outside the releases directory.");
 }
 
+if (flags.url !== undefined) {
+  artifact.url = normalizeExternalUrl(flags.url);
+}
+
 const samePath =
   existsSync(destinationPath) && path.resolve(destinationPath) === path.resolve(sourcePath);
 
-if (!samePath) {
+const targetToHash = flags.noCopy ? sourcePath : destinationPath;
+
+if (!flags.noCopy && !samePath) {
   copyFileSync(sourcePath, destinationPath);
 }
 
-const destStat = statSync(destinationPath);
-if (!destStat.isFile() || destStat.size <= 0) fail("Copied artifact is missing or empty.");
+const destStat = statSync(targetToHash);
+if (!destStat.isFile() || destStat.size <= 0) fail("Target artifact is missing or empty.");
 
-const { sha256, bytes } = await hashFile(destinationPath);
+const { sha256, bytes } = await hashFile(targetToHash);
 if (bytes !== destStat.size) {
   fail(
     `Size mismatch while hashing (${bytes} bytes hashed vs ${destStat.size} bytes on disk). Try again.`,
@@ -237,7 +270,7 @@ const tempPath = `${manifestPath}.${process.pid}.tmp`;
 writeFileSync(tempPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
 renameSync(tempPath, manifestPath);
 
-if (flags.move && !samePath) {
+if (flags.move && !flags.noCopy && !samePath) {
   try {
     unlinkSync(sourcePath);
   } catch {

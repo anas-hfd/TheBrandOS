@@ -30,6 +30,32 @@ function isSafeHttpsUrl(value: string): boolean {
   }
 }
 
+/**
+ * Normalizes Google Drive share links into direct binary download URLs
+ * (`drive.usercontent.google.com/download?id=...&export=download&confirm=t`),
+ * while leaving other valid https:// URLs (GitHub Releases, R2, CDN) intact.
+ */
+function normalizeDownloadUrl(rawUrl: string): string | null {
+  const trimmed = rawUrl.trim();
+  if (!isSafeHttpsUrl(trimmed)) return null;
+
+  try {
+    const parsed = new URL(trimmed);
+    const host = parsed.hostname.toLowerCase();
+    if (host === "drive.google.com" || host === "drive.usercontent.google.com") {
+      const pathMatch = parsed.pathname.match(/\/file\/d\/([A-Za-z0-9_-]+)/);
+      const id = pathMatch?.[1] ?? parsed.searchParams.get("id");
+      if (id && /^[A-Za-z0-9_-]{10,120}$/.test(id)) {
+        return `https://drive.usercontent.google.com/download?id=${encodeURIComponent(id)}&export=download&confirm=t`;
+      }
+    }
+  } catch {
+    return null;
+  }
+
+  return trimmed;
+}
+
 const artifactSchema = z.object({
   id: z
     .string()
@@ -225,13 +251,29 @@ function fileExists(filePath: string | null): boolean {
   }
 }
 
+const ARTIFACT_ENV_KEYS: Record<string, "WINDOWS_INSTALLER_URL" | "WINDOWS_PORTABLE_URL" | "SAMPLE_PROJECT_URL"> = {
+  "windows-installer": "WINDOWS_INSTALLER_URL",
+  "windows-portable": "WINDOWS_PORTABLE_URL",
+  "sample-project": "SAMPLE_PROJECT_URL",
+};
+
 function resolveExternalArtifactUrl(
   artifact: ReleaseManifestArtifact,
   baseUrl: string | undefined,
+  cfEnv: Awaited<ReturnType<typeof getOptionalCloudflareEnv>>,
 ): string | null {
-  if (artifact.url && isSafeHttpsUrl(artifact.url)) {
-    return artifact.url;
+  const envKey = ARTIFACT_ENV_KEYS[artifact.id];
+  const envOverride = envKey ? cfEnv?.[envKey] ?? process.env[envKey] : undefined;
+  if (envOverride) {
+    const normalizedEnv = normalizeDownloadUrl(envOverride);
+    if (normalizedEnv) return normalizedEnv;
   }
+
+  if (artifact.url) {
+    const normalizedManifestUrl = normalizeDownloadUrl(artifact.url);
+    if (normalizedManifestUrl) return normalizedManifestUrl;
+  }
+
   if (!baseUrl) return null;
   const trimmed = baseUrl.trim().replace(/\/+$/, "");
   if (!isSafeHttpsUrl(trimmed)) return null;
@@ -256,7 +298,7 @@ export async function getReleaseMeta(): Promise<ReleaseMeta> {
           const head = await cfEnv.RELEASES_BUCKET.head(artifact.file).catch(() => null);
           if (head && head.size > 0) return { artifact, ready: true };
         }
-        if (resolveExternalArtifactUrl(artifact, baseUrl)) {
+        if (resolveExternalArtifactUrl(artifact, baseUrl, cfEnv)) {
           return { artifact, ready: true };
         }
         return { artifact, ready: false };
@@ -364,7 +406,7 @@ export async function getPublicRelease(): Promise<PublicRelease> {
         }
       }
 
-      const externalUrl = resolveExternalArtifactUrl(artifact, baseUrl);
+      const externalUrl = resolveExternalArtifactUrl(artifact, baseUrl, cfEnv);
       if (externalUrl) {
         return {
           ...emptyArtifact(artifact),
@@ -471,7 +513,7 @@ export async function resolveDownload(artifactId: string): Promise<ResolvedDownl
     }
   }
 
-  const externalUrl = resolveExternalArtifactUrl(artifact, baseUrl);
+  const externalUrl = resolveExternalArtifactUrl(artifact, baseUrl, cfEnv);
   if (externalUrl) {
     return {
       source: "redirect",

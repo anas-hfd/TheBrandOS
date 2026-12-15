@@ -897,9 +897,23 @@
   background: #000;
 }
 
-.video-dialog-player video {
+.video-dialog-player video,
+.video-dialog-player mux-player {
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.video-dialog-loading {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  color: var(--text-2);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   background: #000;
 }
 

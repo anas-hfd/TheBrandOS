@@ -6,14 +6,14 @@ export function proxy(request: NextRequest) {
 
   const directives = [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
-    // Inline style attributes drive React's interactive motion previews and
-    // SVG graph positioning; scripts stay strictly nonce + strict-dynamic.
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://src.litix.io${isDev ? " 'unsafe-eval'" : ""}`,
+    // Inline style attributes drive React's interactive motion previews, Mux Player
+    // controls, and SVG graph positioning; scripts stay strictly nonce + strict-dynamic.
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    "img-src 'self' data: blob: https://image.mux.com https://*.litix.io",
     "font-src 'self' data:",
-    "media-src 'self' blob:",
-    `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+    "media-src 'self' blob: https://*.mux.com",
+    `connect-src 'self' https://*.mux.com https://*.litix.io${isDev ? " ws: wss:" : ""}`,
     "worker-src 'self' blob:",
     "manifest-src 'self'",
     "object-src 'none'",

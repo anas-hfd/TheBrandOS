@@ -46,8 +46,16 @@ const productChapters = [
 export default async function HomePage() {
   const release = await getReleaseMeta();
   const nonce = (await headers()).get("x-nonce") ?? undefined;
-  const introFilm = await resolveMediaSource("/media/intro-film.mp4", "INTRO_FILM_URL");
-  const productDemo = await resolveMediaSource("/media/product-demo.mp4", "PRODUCT_DEMO_URL");
+  const introFilm = await resolveMediaSource(
+    "/media/intro-film.mp4",
+    "INTRO_FILM_URL",
+    "MUX_INTRO_PLAYBACK_ID",
+  );
+  const productDemo = await resolveMediaSource(
+    "/media/product-demo.mp4",
+    "PRODUCT_DEMO_URL",
+    "MUX_DEMO_PLAYBACK_ID",
+  );
 
   const softwareApp: Record<string, unknown> = {
     "@type": "SoftwareApplication",
@@ -257,6 +265,7 @@ export default async function HomePage() {
             poster="/media/poster-intro.svg"
             posterAlt="Editorial poster for the BrandOS intro film: typography reads 'A brand is a system' beside an orbital system diagram."
             src={introFilm.src}
+            muxPlaybackId={introFilm.muxPlaybackId}
             available={introFilm.available}
             unavailableLabel="In final cut"
             pendingTitle="The 60-second intro film is in final cut."
@@ -338,6 +347,7 @@ export default async function HomePage() {
             poster="/media/poster-demo.svg"
             posterAlt="Editorial poster for the Inside BrandOS desktop walkthrough, listing the Canvas, Motion, Sound, Iconography, Web, Graph and Handover chapters."
             src={productDemo.src}
+            muxPlaybackId={productDemo.muxPlaybackId}
             available={productDemo.available}
             unavailableLabel="In final capture"
             pendingTitle="The 90-second desktop walkthrough is in final capture."

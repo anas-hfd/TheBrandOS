@@ -22,6 +22,7 @@
     "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
+    "@mux/mux-player-react": "^3.14.1",
     "geist": "1.10.0",
     "lucide-react": "1.91.0",
     "next": "16.5.1",

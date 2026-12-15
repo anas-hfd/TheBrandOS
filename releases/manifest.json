@@ -3,7 +3,7 @@
   "product": "BrandOS Desktop",
   "channel": "Pre-Alpha Prototype · Active Development",
   "version": "0.1.0-pre-alpha",
-  "releasedAt": null,
+  "releasedAt": "2026-12-15T15:11:41.653Z",
   "signed": false,
   "notes": [
     "Local-first desktop core built in Rust, Tauri and React, with durable .brandos project persistence and the security-hardened brandos:// asset protocol.",
@@ -34,8 +34,9 @@
       "platform": "Windows 10 / 11 · 64-bit",
       "kind": "installer",
       "recommended": true,
-      "sizeBytes": null,
-      "sha256": null
+      "sizeBytes": 35490304,
+      "sha256": "d87e20d467132976e2a7be66fd54b791c17cfbaf54d46e687b5342e9f5749797",
+      "url": "https://drive.usercontent.google.com/download?id=1Wm1Rh6CUc8g_NHJA6fpLpD51ZEtz1Tdm&export=download&confirm=t"
     },
     {
       "id": "windows-portable",
