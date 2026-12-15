@@ -531,5 +531,3 @@ export async function resolveDownload(artifactId: string): Promise<ResolvedDownl
 
   return null;
 }
-
-export { createReadStream };

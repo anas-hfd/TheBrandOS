@@ -69,6 +69,17 @@ textarea {
   color: inherit;
 }
 
+a,
+button,
+input,
+select,
+textarea,
+[role="tab"],
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 button {
   cursor: pointer;
 }
@@ -667,5 +678,21 @@ code {
   .btn--lg {
     height: 50px;
     padding: 0 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .icon-button,
+  .copy-button,
+  .filter-chip {
+    min-height: 44px;
   }
 }

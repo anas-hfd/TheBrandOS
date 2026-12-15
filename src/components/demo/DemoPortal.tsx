@@ -28,8 +28,13 @@ export function DemoPortal({ initialGraph, version }: DemoPortalProps) {
 
   const selectTab = (tab: DemoTab, scrollToPortal = false) => {
     setActiveTab(tab);
-    if (!scrollToPortal) return;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    tabRefs.current[tab]?.scrollIntoView({
+      block: "nearest",
+      inline: "center",
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+    if (!scrollToPortal) return;
     window.requestAnimationFrame(() => {
       portalRef.current?.scrollIntoView({
         behavior: reduceMotion ? "auto" : "smooth",

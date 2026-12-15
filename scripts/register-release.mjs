@@ -283,7 +283,7 @@ console.log("");
 console.log("Release artifact registered");
 console.log("───────────────────────────");
 console.log(`  Artifact     ${artifact.label} (${artifact.id})`);
-console.log(`  Copied to    ${destinationPath}`);
+console.log(`  ${flags.noCopy ? "Hashed from " : "Copied to   "} ${targetToHash}`);
 console.log(`  Manifest as  ${artifact.filename}`);
 console.log(`  Size         ${bytes.toLocaleString("en-US")} bytes (${formatBytes(bytes)})`);
 console.log(`  SHA-256      ${sha256}`);

@@ -17,6 +17,7 @@ export interface BrandOsCloudflareEnv extends CloudflareEnv {
   PRODUCT_DEMO_URL?: string;
   MUX_INTRO_PLAYBACK_ID?: string;
   MUX_DEMO_PLAYBACK_ID?: string;
+  MUX_PRODUCT_PLAYBACK_ID?: string;
 }
 
 /**

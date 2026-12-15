@@ -59,27 +59,6 @@ export function getDownstreamIds(
   return downstream;
 }
 
-export function getUpstreamIds(
-  startId: string,
-  edges: DemoEdge[] = demoEdges,
-): Set<string> {
-  const upstream = new Set<string>();
-  const queue = [startId];
-
-  while (queue.length > 0) {
-    const current = queue.shift();
-    if (!current) continue;
-    for (const edge of edges) {
-      if (edge.to === current && !upstream.has(edge.from)) {
-        upstream.add(edge.from);
-        queue.push(edge.from);
-      }
-    }
-  }
-
-  return upstream;
-}
-
 function graphIsAcyclic(nodes: DemoNode[], edges: DemoEdge[]): boolean {
   const indegree = new Map<string, number>();
   const adjacency = new Map<string, string[]>();

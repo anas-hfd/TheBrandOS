@@ -49,12 +49,12 @@ export default async function HomePage() {
   const introFilm = await resolveMediaSource(
     "/media/intro-film.mp4",
     "INTRO_FILM_URL",
-    "MUX_INTRO_PLAYBACK_ID",
+    ["MUX_INTRO_PLAYBACK_ID", "MUX_DEMO_PLAYBACK_ID"],
   );
   const productDemo = await resolveMediaSource(
     "/media/product-demo.mp4",
     "PRODUCT_DEMO_URL",
-    "MUX_DEMO_PLAYBACK_ID",
+    "MUX_PRODUCT_PLAYBACK_ID",
   );
 
   const softwareApp: Record<string, unknown> = {

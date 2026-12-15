@@ -377,6 +377,15 @@ export function StudioShowcase() {
   if (!active) return null;
   const ActiveIcon = studioIcons[active.id];
 
+  const selectStudio = (id: StudioId) => {
+    setActiveId(id);
+    tabRefs.current[id]?.scrollIntoView({
+      block: "nearest",
+      inline: "center",
+      behavior: "smooth",
+    });
+  };
+
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number | null = null;
     if (event.key === "ArrowDown" || event.key === "ArrowRight") {
@@ -392,7 +401,7 @@ export function StudioShowcase() {
     event.preventDefault();
     const next = studios[nextIndex];
     if (!next) return;
-    setActiveId(next.id);
+    selectStudio(next.id);
     tabRefs.current[next.id]?.focus();
   };
 
@@ -415,7 +424,7 @@ export function StudioShowcase() {
               aria-controls="studio-panel"
               tabIndex={selected ? 0 : -1}
               className={cn("studio-tab", selected && "is-active")}
-              onClick={() => setActiveId(studio.id)}
+              onClick={() => selectStudio(studio.id)}
               onKeyDown={(event) => handleTabKeyDown(event, index)}
             >
               <span className="studio-tab-index mono">{studio.index}</span>

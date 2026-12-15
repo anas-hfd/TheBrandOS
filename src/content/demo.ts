@@ -219,8 +219,6 @@ export const demoEdges: DemoEdge[] = [
   { id: "e16", from: "vela-web", to: "vela-portal", relation: "web capture" },
 ];
 
-export const DEMO_GRAPH_BOUNDS = { width: 1040, height: 640 } as const;
-
 export const demoFolderSizes = [512, 256, 128, 32] as const;
 export type DemoFolderSize = (typeof demoFolderSizes)[number];
 

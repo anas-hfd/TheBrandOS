@@ -13,6 +13,9 @@ export interface ResolvedMedia {
 
 const MUX_PLAYBACK_ID_PATTERN = /^[A-Za-z0-9_-]{8,128}$/;
 
+type MediaUrlEnvKey = "INTRO_FILM_URL" | "PRODUCT_DEMO_URL";
+type MuxEnvKey = "MUX_INTRO_PLAYBACK_ID" | "MUX_DEMO_PLAYBACK_ID" | "MUX_PRODUCT_PLAYBACK_ID";
+
 function isSafeOverrideUrl(value: string | undefined): value is string {
   if (!value) return false;
   if (value.startsWith("/")) return !value.includes("..");
@@ -34,8 +37,8 @@ function isValidMuxPlaybackId(value: string | undefined): value is string {
  */
 export async function resolveMediaSource(
   publicPath: string,
-  envKey?: "INTRO_FILM_URL" | "PRODUCT_DEMO_URL",
-  muxEnvKey?: "MUX_INTRO_PLAYBACK_ID" | "MUX_DEMO_PLAYBACK_ID",
+  envKey?: MediaUrlEnvKey,
+  muxEnvKeys?: MuxEnvKey | MuxEnvKey[],
 ): Promise<ResolvedMedia> {
   if (!/^\/[A-Za-z0-9._/-]+$/.test(publicPath) || publicPath.includes("..")) {
     return { available: false, src: publicPath };
@@ -43,10 +46,17 @@ export async function resolveMediaSource(
 
   const cfEnv = await getOptionalCloudflareEnv();
 
-  const muxPlaybackId =
-    (muxEnvKey ? cfEnv?.[muxEnvKey] ?? process.env[muxEnvKey] : undefined)?.trim() || undefined;
-  if (isValidMuxPlaybackId(muxPlaybackId)) {
-    return { available: true, src: publicPath, muxPlaybackId };
+  const keysToCheck = Array.isArray(muxEnvKeys)
+    ? muxEnvKeys
+    : muxEnvKeys
+      ? [muxEnvKeys]
+      : [];
+
+  for (const key of keysToCheck) {
+    const muxPlaybackId = (cfEnv?.[key] ?? process.env[key])?.trim() || undefined;
+    if (isValidMuxPlaybackId(muxPlaybackId)) {
+      return { available: true, src: publicPath, muxPlaybackId };
+    }
   }
 
   const overrideUrl =

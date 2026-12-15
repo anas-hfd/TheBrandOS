@@ -2928,6 +2928,8 @@
   .studio-tabs {
     flex-direction: row;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
     border-right: 0;
     border-bottom: 1px solid var(--line);
     padding: 8px;
@@ -2937,6 +2939,7 @@
   .studio-tab {
     flex: 0 0 auto;
     width: auto;
+    scroll-snap-align: start;
     padding: 8px 12px 8px 9px;
   }
 
@@ -3209,5 +3212,52 @@
 
   .studio-panel-top {
     padding: 12px 16px;
+  }
+
+  .video-dialog {
+    width: calc(100vw - 1rem);
+    max-height: calc(100dvh - 1rem);
+    border-radius: var(--radius);
+  }
+
+  .video-dialog-panel {
+    max-height: calc(100dvh - 1rem);
+  }
+}
+
+@media (max-width: 440px) {
+  .universe-core {
+    width: 88px;
+    padding: 10px 6px 8px;
+    border-radius: 15px;
+  }
+
+  .universe-core-label {
+    font-size: 0.5rem;
+  }
+
+  .universe-node {
+    padding: 4px 5px;
+    border-radius: 9px;
+  }
+
+  .universe-node-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .universe-node-label {
+    font-size: 0.5rem;
+  }
+
+  .status-filters {
+    width: 100%;
+  }
+
+  .filter-chip {
+    flex: 1 1 auto;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
   }
 }

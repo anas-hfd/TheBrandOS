@@ -46,10 +46,6 @@ export function easeOutCubic(value: number): number {
   return 1 - Math.pow(1 - clamped, 3);
 }
 
-export function absoluteUrl(path: string, siteUrl: string): string {
-  return `${siteUrl.replace(/\/+$/, "")}${path.startsWith("/") ? path : `/${path}`}`;
-}
-
 export function formatVersionLabel(version: string): string {
   return version.startsWith("v") ? version : `v${version}`;
 }

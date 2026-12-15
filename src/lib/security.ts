@@ -1,6 +1,6 @@
 import "server-only";
 
-import { createHash, createHmac, randomBytes } from "node:crypto";
+import { createHmac, randomBytes } from "node:crypto";
 
 type GlobalWithSecret = typeof globalThis & {
   __brandosEphemeralSecret?: string;
@@ -86,10 +86,6 @@ function extractNetworkIdentifier(request: Request): string {
 export function getClientFingerprint(request: Request): string {
   const identifier = extractNetworkIdentifier(request);
   return createHmac("sha256", getAppSecret()).update(identifier).digest("hex");
-}
-
-export function hashValue(value: string): string {
-  return createHash("sha256").update(value).digest("hex");
 }
 
 export function jsonNoStore(
